@@ -13,6 +13,7 @@ import AdminDashboard from "./pages/AdminDashboard";
 import ChatWidget from "./components/ChatWidget"; // ADD THIS
 import CheatSheet from "./pages/CheatSheet";
 import AtsResume from "./pages/AtsResume"; // ADDED
+import Profile from "./pages/Profile"; // ADDED
 
 function App() {
   return (
@@ -29,6 +30,7 @@ function App() {
         <Route path="/admin/dashboard" element={<AdminDashboard />} />
         <Route path="/cheatsheet" element={<CheatSheet />} />
         <Route path="/ats-resume" element={<AtsResume />} />
+        <Route path="/profile" element={<Profile />} />
       </Routes>
 
       {/* Floating AI Widget (Global) */}

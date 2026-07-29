@@ -252,15 +252,15 @@ export default function Homepage() {
             {/* LEFT */}
             <div className="space-y-6 animate-fadeIn">
               {/* Social Proof & AI Callout */}
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 border border-blue-100 text-blue-700 font-semibold text-sm shadow-sm">
-                <Sparkles className="w-4 h-4 text-blue-500" />
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-50 border border-amber-200 text-amber-800 font-bold text-sm shadow-sm">
+                <Sparkles className="w-4 h-4 text-amber-500" />
                 Now featuring Next-Gen AI Projects
               </div>
 
               {/* Headline */}
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight text-slate-900 tracking-tight">
                 Build Standout Projects
-                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 mt-2">
+                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-indigo-700 mt-2">
                   Powered by Mentorship & AI
                 </span>
               </h1>
@@ -288,7 +288,7 @@ export default function Homepage() {
                       .getElementById("custom-project")
                       ?.scrollIntoView({ behavior: "smooth" });
                   }}
-                  className="bg-blue-600 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-blue-700 transition transform hover:-translate-y-1 shadow-lg shadow-blue-500/30 active:scale-95"
+                  className="bg-blue-700 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-blue-800 transition transform hover:-translate-y-1 shadow-lg shadow-blue-700/30 active:scale-95"
                 >
                   Get Your Project Plan →
                 </button>
@@ -345,7 +345,7 @@ export default function Homepage() {
           {/* Headline */}
           <h2 className="text-4xl sm:text-5xl font-extrabold text-slate-900 leading-tight tracking-tight">
             Not Just Projects —{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Complete Academic Confidence</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-indigo-700">Complete Academic Confidence</span>
           </h2>
 
           {/* Subtext */}
@@ -386,13 +386,13 @@ export default function Homepage() {
                 relative w-14 h-14 flex items-center justify-center rounded-2xl
                 bg-slate-50 mb-6 border border-slate-100 shadow-sm
                 transition-all duration-300
-                group-hover:bg-blue-600 group-hover:scale-110 group-hover:shadow-md
+                group-hover:bg-blue-700 group-hover:scale-110 group-hover:shadow-md
               "
                   >
                     <Icon
                       strokeWidth={2}
                       className="
-                  w-6 h-6 text-blue-600
+                  w-6 h-6 text-blue-700
                   transition-all duration-300
                   group-hover:text-white
                 "
@@ -606,7 +606,7 @@ export default function Homepage() {
           {/* Headline */}
           <h2 className="text-4xl sm:text-5xl font-extrabold text-slate-900 leading-tight tracking-tight">
             Students Who{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Finished With Confidence</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-indigo-700">Finished With Confidence</span>
           </h2>
 
           {/* Subtext */}

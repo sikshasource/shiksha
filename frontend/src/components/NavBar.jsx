@@ -225,14 +225,17 @@ const NavBar = () => {
             </>
           ) : (
             <div className="flex items-center gap-4 border-l border-slate-200 pl-4">
-              <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-sm">
+              <Link 
+                to="/profile" 
+                className="flex items-center gap-2 hover:bg-slate-50 p-1.5 rounded-xl transition-colors"
+              >
+                <div className="w-8 h-8 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-sm shadow-sm border border-blue-200/50">
                   {displayName.charAt(0)}
                 </div>
-                <span className="text-slate-700 text-sm font-medium">
+                <span className="text-slate-700 text-sm font-medium pr-1">
                   {displayName}
                 </span>
-              </div>
+              </Link>
               <button
                 onClick={logout}
                 className="text-red-500 hover:text-red-700 text-sm font-medium px-3 py-1.5 rounded-lg hover:bg-red-50 transition-colors"
@@ -305,12 +308,20 @@ const NavBar = () => {
               <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100">
                 <p className="text-sm text-slate-500 mb-1">Signed in as</p>
                 <p className="font-bold text-slate-900 text-lg mb-4">{displayName}</p>
-                <button
-                  onClick={() => { logout(); setMobileMenu(false); }}
-                  className="w-full text-center py-2.5 bg-red-100 text-red-600 rounded-xl font-semibold hover:bg-red-200"
-                >
-                  Logout
-                </button>
+                <div className="flex flex-col gap-2">
+                  <button
+                    onClick={() => { handleNavigate("/profile"); setMobileMenu(false); }}
+                    className="w-full text-center py-2.5 bg-white border border-slate-200 text-slate-700 rounded-xl font-semibold hover:bg-slate-100 transition-colors shadow-sm"
+                  >
+                    View Profile
+                  </button>
+                  <button
+                    onClick={() => { logout(); setMobileMenu(false); }}
+                    className="w-full text-center py-2.5 bg-red-100 text-red-600 rounded-xl font-semibold hover:bg-red-200 transition-colors"
+                  >
+                    Logout
+                  </button>
+                </div>
               </div>
             )}
           </div>
