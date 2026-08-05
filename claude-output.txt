@@ -1,0 +1,553 @@
+**Backend**
+
+### models/
+
+**FILE: backend/models/User.js**
+```javascript
+const mongoose = require('mongoose');
+const bcrypt = require('bcrypt');
+
+const userSchema = new mongoose.Schema({
+  name: String,
+  email: String,
+  password: String,
+  role: String
+});
+
+userSchema.pre('save', async function(next) {
+  if (this.isModified('password')) {
+    this.password = await bcrypt.hash(this.password, 10);
+  }
+  next();
+});
+
+const User = mongoose.model('User', userSchema);
+module.exports = User;
+```
+
+**FILE: backend/models/Project.js**
+```javascript
+const mongoose = require('mongoose');
+const multer = require('multer');
+const upload = multer({ dest: './uploads/' });
+
+const projectSchema = new mongoose.Schema({
+  name: String,
+  description: String,
+  technology: String,
+  domain: String,
+  degreeLevel: String,
+  images: [String],
+  price: Number
+});
+
+projectSchema.plugin(upload);
+
+const Project = mongoose.model('Project', projectSchema);
+module.exports = Project;
+```
+
+**FILE: backend/models/Order.js**
+```javascript
+const mongoose = require('mongoose');
+
+const orderSchema = new mongoose.Schema({
+  userId: String,
+  projectId: String,
+  status: String
+});
+
+const Order = mongoose.model('Order', orderSchema);
+module.exports = Order;
+```
+
+**FILE: backend/models/CustomProjectRequest.js**
+```javascript
+const mongoose = require('mongoose');
+
+const customProjectRequestSchema = new mongoose.Schema({
+  studentName: String,
+  email: String,
+  projectRequirements: String,
+  budget: Number,
+  deadline: Date
+});
+
+const CustomProjectRequest = mongoose.model('CustomProjectRequest', 
+customProjectRequestSchema);
+module.exports = CustomProjectRequest;
+```
+
+### controllers/
+
+**FILE: backend/controllers/adminController.js**
+```javascript
+const express = require('express');
+const router = express.Router();
+const User = require('../models/User');
+
+router.post('/login', async (req, res) => {
+  const { email, password } = req.body;
+  const user = await User.findOne({ email });
+  if (!user) {
+    return res.status(401).json({ message: 'Invalid credentials' });
+  }
+  const isValidPassword = await bcrypt.compare(password, user.password);
+  if (!isValidPassword) {
+    return res.status(401).json({ message: 'Invalid credentials' });
+  }
+  const token = jwt.sign({ userId: user._id }, process.env.SECRET_KEY, { expiresIn: '1h' });
+  res.json({ token });
+});
+
+router.get('/dashboard', authenticate, async (req, res) => {
+  const statistics = await getStatistics();
+  res.json(statistics);
+});
+
+module.exports = router;
+```
+
+**FILE: backend/controllers/projectController.js**
+```javascript
+const express = require('express');
+const router = express.Router();
+const Project = require('../models/Project');
+
+router.get('/', async (req, res) => {
+  const projects = await Project.find();
+  res.json(projects);
+});
+
+router.post('/', async (req, res) => {
+  const { name, description, technology, domain, degreeLevel, images, price } = req.body;
+  const project = new Project({
+    name,
+    description,
+    technology,
+    domain,
+    degreeLevel,
+    images,
+    price
+  });
+  await project.save();
+  res.json(project);
+});
+
+router.put('/:id', async (req, res) => {
+  const { id } = req.params;
+  const project = await Project.findByIdAndUpdate(id, req.body, { new: true });
+  res.json(project);
+});
+
+router.delete('/:id', async (req, res) => {
+  const { id } = req.params;
+  await Project.findByIdAndDelete(id);
+  res.json({ message: 'Project deleted successfully' });
+});
+
+module.exports = router;
+```
+
+**FILE: backend/controllers/orderController.js**
+```javascript
+const express = require('express');
+const router = express.Router();
+const Order = require('../models/Order');
+
+router.get('/', async (req, res) => {
+  const orders = await Order.find();
+  res.json(orders);
+});
+
+router.put('/:id', async (req, res) => {
+  const { id } = req.params;
+  const order = await Order.findByIdAndUpdate(id, req.body, { new: true });
+  res.json(order);
+});
+
+module.exports = router;
+```
+
+**FILE: backend/controllers/userController.js**
+```javascript
+const express = require('express');
+const router = express.Router();
+const User = require('../models/User');
+
+router.get('/', async (req, res) => {
+  const users = await User.find();
+  res.json(users);
+});
+
+router.delete('/:id', async (req, res) => {
+  const { id } = req.params;
+  await User.findByIdAndDelete(id);
+  res.json({ message: 'User deleted successfully' });
+});
+
+module.exports = router;
+```
+
+**FILE: backend/controllers/customProjectController.js**
+```javascript
+const express = require('express');
+const router = express.Router();
+const CustomProjectRequest = require('../models/CustomProjectRequest');
+
+router.get('/', async (req, res) => {
+  const requests = await CustomProjectRequest.find();
+  res.json(requests);
+});
+
+router.delete('/:id', async (req, res) => {
+  const { id } = req.params;
+  await CustomProjectRequest.findByIdAndDelete(id);
+  res.json({ message: 'Request deleted successfully' });
+});
+
+module.exports = router;
+```
+
+### middleware/
+
+**FILE: backend/middleware/auth.js**
+```javascript
+const jwt = require('jsonwebtoken');
+const User = require('../models/User');
+
+const authenticate = async (req, res, next) => {
+  const token = req.header('Authorization').replace('Bearer ', '');
+  try {
+    const decoded = jwt.verify(token, process.env.SECRET_KEY);
+    const user = await User.findById(decoded.userId);
+    if (!user) {
+      throw new Error();
+    }
+    req.user = user;
+    next();
+  } catch (error) {
+    res.status(401).json({ message: 'Invalid token' });
+  }
+};
+
+module.exports = authenticate;
+```
+
+**FILE: backend/middleware/adminAuth.js**
+```javascript
+const User = require('../models/User');
+
+const isAdmin = async (req, res, next) => {
+  const user = req.user;
+  if (user.role !== 'admin') {
+    return res.status(403).json({ message: 'Forbidden' });
+  }
+  next();
+};
+
+module.exports = isAdmin;
+```
+
+### routes/
+
+**FILE: backend/routes/adminRoutes.js**
+```javascript
+const express = require('express');
+const router = express.Router();
+const adminController = require('../controllers/adminController');
+const authenticate = require('../middleware/auth');
+const isAdmin = require('../middleware/adminAuth');
+
+router.post('/login', adminController.login);
+router.get('/dashboard', authenticate, isAdmin, adminController.dashboard);
+
+module.exports = router;
+```
+
+**FILE: backend/routes/projectRoutes.js**
+```javascript
+const express = require('express');
+const router = express.Router();
+const projectController = require('../controllers/projectController');
+
+router.get('/', projectController.get);
+router.post('/', projectController.post);
+router.put('/:id', projectController.put);
+router.delete('/:id', projectController.delete);
+
+module.exports = router;
+```
+
+**FILE: backend/routes/orderRoutes.js**
+```javascript
+const express = require('express');
+const router = express.Router();
+const orderController = require('../controllers/orderController');
+
+router.get('/', orderController.get);
+router.put('/:id', orderController.put);
+
+module.exports = router;
+```
+
+**FILE: backend/routes/userRoutes.js**
+```javascript
+const express = require('express');
+const router = express.Router();
+const userController = require('../controllers/userController');
+
+router.get('/', userController.get);
+router.delete('/:id', userController.delete);
+
+module.exports = router;
+```
+
+**FILE: backend/routes/customProjectRoutes.js**
+```javascript
+const express = require('express');
+const router = express.Router();
+const customProjectController = require('../controllers/customProjectController');
+
+router.get('/', customProjectController.get);
+router.delete('/:id', customProjectController.delete);
+
+module.exports = router;
+```
+
+### config/
+
+**FILE: backend/config/db.js**
+```javascript
+const mongoose = require('mongoose');
+
+mongoose.connect(process.env.MONGO_URI, { useNewUrlParser: true, useUnifiedTopology: true });
+module.exports = mongoose;
+```
+
+### server.js
+```javascript
+const express = require('express');
+const app = express();
+const adminRoutes = require('./routes/adminRoutes');
+const projectRoutes = require('./routes/projectRoutes');
+const orderRoutes = require('./routes/orderRoutes');
+const userRoutes = require('./routes/userRoutes');
+const customProjectRoutes = require('./routes/customProjectRoutes');
+const helmet = require('helmet');
+const rateLimit = require('express-rate-limit');
+
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 100 // limit each IP to 100 requests per windowMs
+});
+
+app.use(helmet());
+app.use(limiter);
+app.use(express.json());
+app.use(adminRoutes);
+app.use(projectRoutes);
+app.use(orderRoutes);
+app.use(userRoutes);
+app.use(customProjectRoutes);
+
+app.listen(3000, () => {
+  console.log('Server started on port 3000');
+});
+```
+
+**Frontend**
+
+### pages/
+
+**FILE: frontend/src/pages/AdminLogin.jsx**
+```javascript
+import React from 'react';
+import axios from 'axios';
+
+const AdminLogin = () => {
+  const handleLogin = async (event) => {
+    event.preventDefault();
+    const { email, password } = event.target;
+    try {
+      const response = await axios.post('/api/admin/login', { email, password });
+      const token = response.data.token;
+      localStorage.setItem('token', token);
+      window.location.href = '/admin/dashboard';
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  return (
+    <div>
+      <h1>Admin Login</h1>
+      <form onSubmit={handleLogin}>
+        <input type="email" name="email" placeholder="Email" />
+        <input type="password" name="password" placeholder="Password" />
+        <button type="submit">Login</button>
+      </form>
+    </div>
+  );
+};
+
+export default AdminLogin;
+```
+
+**FILE: frontend/src/pages/AdminDashboard.jsx**
+```javascript
+import React from 'react';
+import axios from 'axios';
+
+const AdminDashboard = () => {
+  const getStatistics = async () => {
+    try {
+      const response = await axios.get('/api/admin/dashboard');
+      const statistics = response.data;
+      console.log(statistics);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  React.useEffect(() => {
+    getStatistics();
+  }, []);
+
+  return (
+    <div>
+      <h1>Admin Dashboard</h1>
+      <p>Total users: {statistics.totalUsers}</p>
+      <p>Total orders: {statistics.totalOrders}</p>
+      <p>Total projects: {statistics.totalProjects}</p>
+      <p>Total custom requests: {statistics.totalCustomRequests}</p>
+      <p>Revenue: {statistics.revenue}</p>
+    </div>
+  );
+};
+
+export default AdminDashboard;
+```
+
+### components/
+
+**FILE: frontend/src/components/AdminSidebar.jsx**
+```javascript
+import React from 'react';
+
+const AdminSidebar = () => {
+  return (
+    <div>
+      <h1>Admin Sidebar</h1>
+      <ul>
+        <li><a href="/admin/dashboard">Dashboard</a></li>
+        <li><a href="/admin/projects">Projects</a></li>
+        <li><a href="/admin/orders">Orders</a></li>
+        <li><a href="/admin/users">Users</a></li>
+        <li><a href="/admin/custom-projects">Custom Projects</a></li>
+      </ul>
+    </div>
+  );
+};
+
+export default AdminSidebar;
+```
+
+**FILE: frontend/src/components/AdminNavbar.jsx**
+```javascript
+import React from 'react';
+
+const AdminNavbar = () => {
+  return (
+    <div>
+      <h1>Admin Navbar</h1>
+      <button onClick={() => window.location.href = '/admin/login'}>Login</button>
+    </div>
+  );
+};
+
+export default AdminNavbar;
+```
+
+**FILE: frontend/src/components/AdminLayout.jsx**
+```javascript
+import React from 'react';
+import AdminSidebar from './AdminSidebar';
+import AdminNavbar from './AdminNavbar';
+
+const AdminLayout = ({ children }) => {
+  return (
+    <div>
+      <AdminNavbar />
+      <div className="content">
+        <AdminSidebar />
+        {children}
+      </div>
+    </div>
+  );
+};
+
+export default AdminLayout;
+```
+
+### services/
+
+**FILE: frontend/src/services/adminApi.js**
+```javascript
+import axios from 'axios';
+
+const adminApi = {
+  login: async (email, password) => {
+    try {
+      const response = await axios.post('/api/admin/login', { email, password });
+      const token = response.data.token;
+      localStorage.setItem('token', token);
+      return token;
+    } catch (error) {
+      console.error(error);
+    }
+  },
+  dashboard: async () => {
+    try {
+      const response = await axios.get('/api/admin/dashboard');
+      const statistics = response.data;
+      return statistics;
+    } catch (error) {
+      console.error(error);
+    }
+  },
+};
+
+export default adminApi;
+```
+
+### context/
+
+**FILE: frontend/src/context/AdminAuthContext.jsx**
+```javascript
+import React, { createContext, useState, useEffect } from 'react';
+import adminApi from '../services/adminApi';
+
+const AdminAuthContext = createContext();
+
+const AdminAuthProvider = ({ children }) => {
+  const [token, setToken] = useState(null);
+  const [statistics, setStatistics] = useState(null);
+
+  useEffect(() => {
+    if (localStorage.getItem('token')) {
+      setToken(localStorage.getItem('token'));
+      adminApi.dashboard().then((response) => {
+        setStatistics(response);
+      });
+    }
+  }, []);
+
+  return (
+    <AdminAuthContext.Provider value={{ token, statistics }}>
+      {children}
+    </AdminAuthContext.Provider>
+  );
+};
+
+export { AdminAuthContext, AdminAuthProvider };

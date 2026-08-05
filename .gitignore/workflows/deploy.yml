@@ -1,0 +1,88 @@
+name: ShikshaSource CI/CD
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+
+# ===============================
+# CI JOB
+# ===============================
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # ---------- Backend ----------
+      - name: Install Backend Dependencies
+        working-directory: backend
+        run: npm install
+
+      - name: Run Backend Lint (optional)
+        working-directory: backend
+        run: |
+          if [ -f package.json ] && grep -q lint package.json; then
+            npm run lint
+          fi
+
+      # ---------- Frontend ----------
+      - name: Install Frontend Dependencies
+        working-directory: client
+        run: npm install
+
+      - name: Build Frontend
+        working-directory: client
+        run: npm run build
+
+
+# ===============================
+# DEPLOY BACKEND TO RENDER
+# ===============================
+  deploy-backend:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger Render Deployment
+        run: curl -X POST ${{ secrets.RENDER_DEPLOY_HOOK }}
+
+
+# ===============================
+# DEPLOY FRONTEND TO NETLIFY
+# ===============================
+  deploy-frontend:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Frontend Dependencies
+        working-directory: client
+        run: npm install
+
+      - name: Build Frontend
+        working-directory: client
+        run: npm run build
+
+      - name: Deploy to Netlify
+        uses: nwtgck/actions-netlify@v2
+        with:
+          publish-dir: ./client/dist
+          production-branch: main
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          deploy-message: "GitHub Actions Deploy"
+          enable-pull-request-comment: false
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
