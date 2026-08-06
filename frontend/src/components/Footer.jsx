@@ -51,7 +51,7 @@ const Footer = () => {
               <FaInstagram />
             </a>
             <a
-              href="https://wa.me/9482384644"
+              href="https://wa.me/919482384644"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-white transition transform hover:-translate-y-1"

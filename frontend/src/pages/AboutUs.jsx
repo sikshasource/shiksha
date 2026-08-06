@@ -254,7 +254,7 @@ const AboutUs = () => {
           </p>
 
           <a
-            href="https://wa.me/9194823084644"
+            href="https://wa.me/919482384644"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center bg-white text-blue-600 px-8 py-4 rounded-xl font-bold text-lg hover:bg-slate-50 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 active:scale-95"

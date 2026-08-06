@@ -198,7 +198,7 @@ export default function ProjectGallerySlider() {
             </p>
 
             <a
-              href="https://wa.me/9194823084644"
+              href="https://wa.me/919482384644"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-slate-900 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-600 transition-all duration-300 shadow-lg shadow-slate-200 hover:-translate-y-1 active:scale-95"

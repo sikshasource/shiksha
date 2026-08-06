@@ -154,7 +154,7 @@ export default function ByTechnology() {
       return;
     }
 
-    const phoneNumber = "9194823084644";
+    const phoneNumber = "919482384644";
     const message = `
 Hello Shiksha Source 👋
 
