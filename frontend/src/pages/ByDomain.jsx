@@ -19,7 +19,7 @@ export default function ByDomain() {
       title: "Disease Prediction System",
       domain: "Artificial Intelligence",
       level: "Advanced",
-      image: "/Images/domain/ai1.jpg",
+      image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=800",
       description:
         "ML-based system to predict diseases using trained datasets with accuracy metrics.",
       price: "₹6,999",
@@ -29,7 +29,7 @@ export default function ByDomain() {
       title: "Face Recognition System",
       domain: "Artificial Intelligence",
       level: "Intermediate",
-      image: "/Images/domain/ai2.jpg",
+      image: "https://images.unsplash.com/photo-1555255707-c07966088b7b?auto=format&fit=crop&q=80&w=800",
       description:
         "Computer vision project using OpenCV for real-time face detection and recognition.",
       price: "₹5,999",
@@ -39,7 +39,7 @@ export default function ByDomain() {
       title: "Chatbot Assistant",
       domain: "Artificial Intelligence",
       level: "Beginner",
-      image: "/Images/domain/ai3.jpg",
+      image: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&q=80&w=800",
       description:
         "AI chatbot with NLP integration to answer queries and simulate conversations.",
       price: "₹4,999",
@@ -51,7 +51,7 @@ export default function ByDomain() {
       title: "Online Voting System",
       domain: "Web Development",
       level: "Intermediate",
-      image: "/Images/domain/web1.jpg",
+      image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=800",
       description:
         "Secure MERN-based voting system with authentication and admin panel.",
       price: "₹3,999",
@@ -61,7 +61,7 @@ export default function ByDomain() {
       title: "E-Commerce Platform",
       domain: "Web Development",
       level: "Advanced",
-      image: "/Images/domain/web2.jpg",
+      image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=800",
       description:
         "Full-stack platform with cart, payments, authentication, and dashboard.",
       price: "₹5,999",
@@ -71,7 +71,7 @@ export default function ByDomain() {
       title: "Portfolio Website",
       domain: "Web Development",
       level: "Beginner",
-      image: "/Images/domain/web3.jpg",
+      image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&q=80&w=800",
       description:
         "Personal portfolio website with responsive UI and project showcase.",
       price: "₹2,999",
@@ -83,7 +83,7 @@ export default function ByDomain() {
       title: "Intrusion Detection System",
       domain: "Cyber Security",
       level: "Advanced",
-      image: "/Images/domain/cyber1.jpg",
+      image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800",
       description:
         "Real-time network monitoring system using ML for detecting attacks.",
       price: "₹7,499",
@@ -93,7 +93,7 @@ export default function ByDomain() {
       title: "Password Strength Analyzer",
       domain: "Cyber Security",
       level: "Beginner",
-      image: "/Images/domain/cyber2.jpg",
+      image: "https://images.unsplash.com/photo-1563206767-5b18f218e8de?auto=format&fit=crop&q=80&w=800",
       description:
         "Tool to evaluate password strength and suggest secure patterns.",
       price: "₹3,499",
@@ -103,7 +103,7 @@ export default function ByDomain() {
       title: "Secure File Encryption",
       domain: "Cyber Security",
       level: "Intermediate",
-      image: "/Images/domain/cyber3.jpg",
+      image: "https://images.unsplash.com/photo-1614064641913-6b71f2ff7114?auto=format&fit=crop&q=80&w=800",
       description:
         "Encrypt/decrypt files with authentication and data protection methods.",
       price: "₹4,999",
@@ -115,7 +115,7 @@ export default function ByDomain() {
       title: "Student Management System",
       domain: "Database Systems",
       level: "Beginner",
-      image: "/Images/domain/db1.jpg",
+      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800",
       description:
         "CRUD-based system for managing student records with database integration.",
       price: "₹2,499",
@@ -125,7 +125,7 @@ export default function ByDomain() {
       title: "Hospital Database System",
       domain: "Database Systems",
       level: "Intermediate",
-      image: "/Images/domain/db2.jpg",
+      image: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&q=80&w=800",
       description:
         "Manage patient records, reports, and operations using relational DB.",
       price: "₹4,499",
@@ -135,7 +135,7 @@ export default function ByDomain() {
       title: "Data Analytics Dashboard",
       domain: "Database Systems",
       level: "Advanced",
-      image: "/Images/domain/db3.jpg",
+      image: "https://images.unsplash.com/photo-1661956602116-aa6865609028?auto=format&fit=crop&q=80&w=800",
       description:
         "Visual dashboard for analyzing large datasets with charts and insights.",
       price: "₹5,999",

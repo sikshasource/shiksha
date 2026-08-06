@@ -19,7 +19,7 @@ export default function ByTechnology() {
       title: "MERN E-Commerce Platform",
       technology: "MERN",
       type: "Web Application",
-      image: "/Images/projects/mern1.jpg",
+      image: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&q=80&w=800",
       description:
         "Full-stack e-commerce system with authentication, cart, payment integration, and admin dashboard.",
       price: "₹5,999",
@@ -29,7 +29,7 @@ export default function ByTechnology() {
       title: "Job Application Tracker (SaaS)",
       technology: "MERN",
       type: "Web Application",
-      image: "/Images/projects/mern2.jpg",
+      image: "https://images.unsplash.com/photo-1555099962-4199c345e5dd?auto=format&fit=crop&q=80&w=800",
       description:
         "Track job applications with analytics dashboard, status pipeline, and automated reminders.",
       price: "₹6,499",
@@ -39,7 +39,7 @@ export default function ByTechnology() {
       title: "Mock Interview Platform",
       technology: "MERN",
       type: "Web Application",
-      image: "/Images/projects/mern3.jpg",
+      image: "https://images.unsplash.com/photo-1587620962725-abab7fe55159?auto=format&fit=crop&q=80&w=800",
       description:
         "Role-based interview system with question bank, evaluation, and real-time feedback.",
       price: "₹5,499",
@@ -51,7 +51,7 @@ export default function ByTechnology() {
       title: "Disease Prediction System",
       technology: "Python",
       type: "AI/ML",
-      image: "/Images/projects/python1.jpg",
+      image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&q=80&w=800",
       description:
         "ML-based system predicting diseases using trained datasets with accuracy metrics.",
       price: "₹6,499",
@@ -61,7 +61,7 @@ export default function ByTechnology() {
       title: "Stock Price Prediction",
       technology: "Python",
       type: "AI/ML",
-      image: "/Images/projects/python2.jpg",
+      image: "https://images.unsplash.com/photo-1649180556628-9ba704115795?auto=format&fit=crop&q=80&w=800",
       description:
         "Time-series prediction model using LSTM for stock forecasting and visualization.",
       price: "₹6,999",
@@ -71,7 +71,7 @@ export default function ByTechnology() {
       title: "Face Recognition System",
       technology: "Python",
       type: "AI/ML",
-      image: "/Images/projects/python3.jpg",
+      image: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&q=80&w=800",
       description:
         "Computer vision system for face detection and recognition using OpenCV.",
       price: "₹5,999",
@@ -83,7 +83,7 @@ export default function ByTechnology() {
       title: "Android Attendance App",
       technology: "Java",
       type: "Mobile Application",
-      image: "/Images/projects/java1.jpg",
+      image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=800",
       description:
         "Mobile app for attendance tracking with login system and admin panel.",
       price: "₹4,499",
@@ -93,7 +93,7 @@ export default function ByTechnology() {
       title: "Online Banking System",
       technology: "Java",
       type: "Web Application",
-      image: "/Images/projects/java2.jpg",
+      image: "https://images.unsplash.com/photo-1551033406-611cf9a28f67?auto=format&fit=crop&q=80&w=800",
       description:
         "Secure banking system with transactions, authentication, and database integration.",
       price: "₹5,499",
@@ -103,7 +103,7 @@ export default function ByTechnology() {
       title: "Library Management System",
       technology: "Java",
       type: "Desktop Application",
-      image: "/Images/projects/java3.jpg",
+      image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=800",
       description:
         "System to manage books, users, and transactions with full CRUD operations.",
       price: "₹4,999",
@@ -115,7 +115,7 @@ export default function ByTechnology() {
       title: "Cloud File Storage System",
       technology: "Node.js",
       type: "Cloud Application",
-      image: "/Images/projects/node1.jpg",
+      image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&q=80&w=800",
       description:
         "Secure file upload system with authentication and encryption support.",
       price: "₹5,499",
@@ -125,7 +125,7 @@ export default function ByTechnology() {
       title: "Real-Time Chat App",
       technology: "Node.js",
       type: "Web Application",
-      image: "/Images/projects/node2.jpg",
+      image: "https://images.unsplash.com/photo-1526379095098-d400fd0bfce8?auto=format&fit=crop&q=80&w=800",
       description:
         "Socket-based real-time chat application with rooms and notifications.",
       price: "₹5,999",
@@ -135,7 +135,7 @@ export default function ByTechnology() {
       title: "API Based Task Manager",
       technology: "Node.js",
       type: "Web Application",
-      image: "/Images/projects/node3.jpg",
+      image: "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?auto=format&fit=crop&q=80&w=800",
       description:
         "REST API-based task manager with authentication and CRUD operations.",
       price: "₹4,999",

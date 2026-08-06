@@ -19,7 +19,7 @@ export default function ByDegree() {
       title: "AI Chatbot System",
       degree: "B.Tech",
       semester: "8",
-      image: "/Images/degree/btech1.jpg",
+      image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&q=80&w=800",
       description:
         "AI chatbot with NLP, real-time responses, and full explanation for viva.",
       price: "₹4,999",
@@ -29,7 +29,7 @@ export default function ByDegree() {
       title: "Smart Traffic Control System",
       degree: "B.Tech",
       semester: "7",
-      image: "/Images/degree/btech2.jpg",
+      image: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80&w=800",
       description:
         "IoT + AI based traffic signal system to reduce congestion dynamically.",
       price: "₹5,999",
@@ -39,7 +39,7 @@ export default function ByDegree() {
       title: "Cloud File Storage System",
       degree: "B.Tech",
       semester: "6",
-      image: "/Images/degree/btech3.jpg",
+      image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&q=80&w=800",
       description:
         "Secure cloud-based file system with authentication and encryption.",
       price: "₹5,499",
@@ -51,7 +51,7 @@ export default function ByDegree() {
       title: "E-Commerce Website",
       degree: "BCA",
       semester: "6",
-      image: "/Images/degree/bca1.jpg",
+      image: "https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&q=80&w=800",
       description:
         "Complete MERN platform with cart, payments, and admin dashboard.",
       price: "₹3,499",
@@ -61,7 +61,7 @@ export default function ByDegree() {
       title: "Student Portal System",
       degree: "BCA",
       semester: "5",
-      image: "/Images/degree/bca2.jpg",
+      image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=800",
       description:
         "Portal for managing student data, results, and attendance.",
       price: "₹2,999",
@@ -71,7 +71,7 @@ export default function ByDegree() {
       title: "Online Quiz Platform",
       degree: "BCA",
       semester: "4",
-      image: "/Images/degree/bca3.jpg",
+      image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=800",
       description:
         "Interactive quiz system with timer, scoring, and analytics.",
       price: "₹3,499",
@@ -83,7 +83,7 @@ export default function ByDegree() {
       title: "Hospital Management System",
       degree: "MCA",
       semester: "4",
-      image: "/Images/degree/mca1.jpg",
+      image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=800",
       description:
         "Full system with patient records, reports, and admin dashboard.",
       price: "₹5,999",
@@ -93,7 +93,7 @@ export default function ByDegree() {
       title: "Job Portal System",
       degree: "MCA",
       semester: "3",
-      image: "/Images/degree/mca2.jpg",
+      image: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&q=80&w=800",
       description:
         "Job listing platform with recruiter and applicant dashboards.",
       price: "₹5,499",
@@ -103,7 +103,7 @@ export default function ByDegree() {
       title: "AI Resume Analyzer",
       degree: "MCA",
       semester: "2",
-      image: "/Images/degree/mca3.jpg",
+      image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=800",
       description:
         "AI tool that analyzes resumes and gives improvement suggestions.",
       price: "₹6,499",
@@ -115,7 +115,7 @@ export default function ByDegree() {
       title: "Sales Forecast Dashboard",
       degree: "MBA",
       semester: "4",
-      image: "/Images/degree/mba1.jpg",
+      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800",
       description:
         "Analytics dashboard for predicting sales trends using data insights.",
       price: "₹4,999",
@@ -125,7 +125,7 @@ export default function ByDegree() {
       title: "Customer Relationship System",
       degree: "MBA",
       semester: "3",
-      image: "/Images/degree/mba2.jpg",
+      image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&q=80&w=800",
       description:
         "CRM system for managing leads, clients, and communication.",
       price: "₹4,499",
@@ -135,7 +135,7 @@ export default function ByDegree() {
       title: "Marketing Campaign Analyzer",
       degree: "MBA",
       semester: "2",
-      image: "/Images/degree/mba3.jpg",
+      image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&q=80&w=800",
       description:
         "Analyze campaign performance with reports and visualization.",
       price: "₹4,999",
