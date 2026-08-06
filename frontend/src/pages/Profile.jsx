@@ -45,7 +45,7 @@ export default function Profile() {
           <div className="md:col-span-1 space-y-6 animate-fadeIn">
             {/* Main Profile Card */}
             <div className="bg-white rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100 flex flex-col items-center text-center relative overflow-hidden">
-              <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-br from-blue-600 to-indigo-700"></div>
+              <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-br "></div>
               
               <div className="relative mt-8 mb-4">
                 <div className="w-28 h-28 rounded-full bg-white p-1.5 shadow-xl">
@@ -133,7 +133,6 @@ export default function Profile() {
 
             {/* Academic / Projects Activity Placeholder */}
             <div className="bg-slate-900 rounded-3xl p-8 shadow-xl text-white relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500 rounded-full blur-[80px] opacity-20 -z-10"></div>
               
               <div className="flex items-center gap-4 mb-6">
                 <div className="p-3 bg-white/10 rounded-xl backdrop-blur-sm">

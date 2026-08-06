@@ -244,9 +244,6 @@ export default function Homepage() {
         {/* ================= HERO (OPTIMIZED FOR STUDENTS & AI) ================= */}
         <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-gradient-to-br from-slate-50 via-white to-blue-50 overflow-hidden">
           {/* subtle background glow */}
-          <div className="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] rounded-full bg-blue-300 blur-[150px] opacity-20 mix-blend-multiply pointer-events-none"></div>
-          <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] rounded-full bg-indigo-300 blur-[120px] opacity-20 mix-blend-multiply pointer-events-none"></div>
-          <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.03] mix-blend-overlay pointer-events-none"></div>
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center relative z-10">
             {/* LEFT */}
@@ -260,7 +257,7 @@ export default function Homepage() {
               {/* Headline */}
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight text-slate-900 tracking-tight">
                 Build Standout Projects
-                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-indigo-700 mt-2">
+                <span className="block text-blue-600 mt-2">
                   Powered by Mentorship & AI
                 </span>
               </h1>
@@ -309,7 +306,6 @@ export default function Homepage() {
 
             {/* RIGHT IMAGE */}
             <div className="flex justify-center relative animate-slideUp">
-              <div className="absolute inset-0 bg-blue-400 rounded-full blur-[100px] opacity-20 -z-10"></div>
               <img
                 src="/Images/Hero_Image.png"
                 className="w-full max-w-[450px] animate-float drop-shadow-[0_20px_50px_rgba(0,0,0,0.15)]"
@@ -345,7 +341,7 @@ export default function Homepage() {
           {/* Headline */}
           <h2 className="text-4xl sm:text-5xl font-extrabold text-slate-900 leading-tight tracking-tight">
             Not Just Projects —{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-indigo-700">Complete Academic Confidence</span>
+            <span className="text-blue-600">Complete Academic Confidence</span>
           </h2>
 
           {/* Subtext */}
@@ -465,9 +461,6 @@ export default function Homepage() {
       {/* ================= PREMIUM TECHNOLOGIES SECTION ================= */}
       <section className="relative py-28 bg-slate-900 overflow-hidden text-white">
         {/* Dark Background Accents */}
-        <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] rounded-full bg-blue-600 blur-[150px] opacity-20 mix-blend-screen pointer-events-none"></div>
-        <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] rounded-full bg-indigo-600 blur-[120px] opacity-20 mix-blend-screen pointer-events-none"></div>
-        <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.05] mix-blend-overlay pointer-events-none"></div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           
@@ -480,7 +473,7 @@ export default function Homepage() {
           {/* Headline */}
           <h2 className="text-4xl sm:text-5xl font-extrabold leading-tight tracking-tight text-white">
             Built With{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-300">Industry Standard</span> Tools
+            <span className="text-blue-600">Industry Standard</span> Tools
           </h2>
 
           {/* Subtext */}
@@ -606,7 +599,7 @@ export default function Homepage() {
           {/* Headline */}
           <h2 className="text-4xl sm:text-5xl font-extrabold text-slate-900 leading-tight tracking-tight">
             Students Who{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-indigo-700">Finished With Confidence</span>
+            <span className="text-blue-600">Finished With Confidence</span>
           </h2>
 
           {/* Subtext */}

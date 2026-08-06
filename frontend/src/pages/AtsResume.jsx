@@ -10,9 +10,6 @@ export default function AtsResume() {
 
       <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-slate-900 overflow-hidden flex-grow">
         <div className="absolute inset-0 overflow-hidden z-0 pointer-events-none">
-          <div className="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] rounded-full bg-emerald-600 blur-[150px] opacity-20 mix-blend-screen"></div>
-          <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] rounded-full bg-teal-600 blur-[120px] opacity-20 mix-blend-screen"></div>
-          <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay"></div>
         </div>
 
         <div className="relative z-10 max-w-4xl mx-auto px-6 text-center animate-fadeIn">
@@ -21,7 +18,7 @@ export default function AtsResume() {
             The Gold Standard Tech Resume
           </div>
           <h1 className="text-4xl md:text-6xl font-extrabold text-white mb-6 tracking-tight leading-tight">
-            Build an <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">ATS-Friendly</span> Resume
+            Build an <span className="text-blue-600">ATS-Friendly</span> Resume
           </h1>
           <p className="text-slate-300 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-10">
             Beat the bots. We recommend the industry-standard "Jake's Resume" template. It is minimal, clean, and guarantees your resume passes the Applicant Tracking Systems used by top tech companies.

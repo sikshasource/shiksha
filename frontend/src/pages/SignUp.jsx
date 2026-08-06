@@ -71,8 +71,6 @@ export default function SignUp() {
       <div className="hidden lg:flex lg:w-1/2 relative bg-slate-900 items-center justify-center p-12 overflow-hidden">
         {/* Abstract Background Elements */}
         <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
-          <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-blue-600 blur-[120px] opacity-40 mix-blend-screen"></div>
-          <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-indigo-600 blur-[120px] opacity-40 mix-blend-screen"></div>
         </div>
 
         <div className="relative z-10 flex flex-col items-center max-w-lg text-center animate-fadeIn">
@@ -85,7 +83,7 @@ export default function SignUp() {
           </Link>
           <h1 className="text-4xl font-extrabold text-white mb-6 leading-tight">
             Start Your Journey with <br/>
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-300">
+            <span className="text-blue-600">
               Shiksha Source
             </span>
           </h1>

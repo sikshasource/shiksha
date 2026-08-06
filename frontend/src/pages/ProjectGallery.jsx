@@ -87,7 +87,7 @@ export default function ProjectGallerySlider() {
 
             <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 leading-tight tracking-tight">
               Projects That{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">
+              <span className="text-blue-600">
                 Actually Got Approved
               </span>
             </h2>

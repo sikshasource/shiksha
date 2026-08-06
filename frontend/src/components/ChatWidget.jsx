@@ -175,7 +175,6 @@ export default function ChatWidget() {
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 bg-slate-900 text-white sm:rounded-t-2xl relative overflow-hidden">
           {/* Subtle bg glow */}
-          <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500 rounded-full blur-[50px] opacity-20 pointer-events-none"></div>
           
           <div className="flex items-center gap-4 relative z-10">
             <div className="relative">
