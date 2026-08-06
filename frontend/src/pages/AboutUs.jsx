@@ -1,233 +1,168 @@
-import React from "react";
+import React, { useEffect } from "react";
 import {
   GraduationCap,
   Users,
   Target,
   CheckCircle,
-  Award
+  Award,
+  ArrowRight
 } from "lucide-react";
 import NavBar from "../components/NavBar";
 import Footer from "../components/Footer";
 
 const AboutUs = () => {
+
+  // Scroll to top on mount
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
-    <div className="min-h-screen bg-slate-50 font-sans selection:bg-blue-200 selection:text-blue-900 flex flex-col">
+    <div className="min-h-screen bg-white font-sans selection:bg-blue-100 selection:text-blue-900 flex flex-col">
       <NavBar />
 
-      {/* PREMIUM HERO SECTION */}
-      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-28 bg-slate-900 overflow-hidden">
-        {/* Abstract Background Elements */}
-        <div className="absolute inset-0 overflow-hidden z-0 pointer-events-none">
-        </div>
-
-        <div className="relative z-10 max-w-7xl mx-auto px-6 text-center animate-fadeIn">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-300 font-semibold text-sm mb-6 shadow-[0_0_15px_rgba(59,130,246,0.15)]">
-            <Users className="w-4 h-4" />
-            Who We Are
+      {/* HERO SECTION */}
+      <section className="relative pt-32 pb-24 lg:pt-40 lg:pb-32 bg-white border-b border-slate-200 overflow-hidden">
+        <div className="absolute inset-0 z-0 opacity-[0.02] pointer-events-none" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23000000\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")' }}></div>
+        
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 text-center">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-blue-50 border border-blue-100 text-blue-600 text-xs font-semibold mb-6 tracking-wide">
+            <Users size={14} />
+            Our Mission
           </div>
-          <h1 className="text-4xl md:text-6xl font-extrabold text-white mb-6 tracking-tight leading-tight">
-            We Help Students <br />
-            <span className="text-blue-600">
-              Actually Understand
-            </span>{" "}
-            Their Projects
+          
+          <h1 className="text-4xl md:text-6xl font-semibold tracking-tight text-slate-900 mb-8 max-w-4xl mx-auto">
+            We help students <span className="text-slate-400">actually understand</span> their final year projects.
           </h1>
-          <p className="text-slate-300 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed">
-            Not just submission — we focus on clarity, confidence, and real understanding so you can present, explain, and succeed without stress.
+          
+          <p className="text-xl text-slate-600 leading-relaxed max-w-2xl mx-auto">
+            Not just a submission — we focus on clarity, industry-grade architecture, and real technical understanding so you can present and succeed without the stress.
           </p>
         </div>
       </section>
 
-      {/* WHO WE ARE */}
-      <section className="py-24">
-        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-14 items-center">
-          
-          <div className="animate-slideUp">
-            <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-6 leading-tight">
-              Built For Students Who Feel Stuck
-            </h2>
-
-            <p className="text-slate-600 text-lg leading-relaxed mb-4">
-              Most students struggle with where to start, how to build, and how to explain. That’s where we step in.
-            </p>
-
-            <p className="text-slate-600 text-lg leading-relaxed">
-              We simplify the entire journey — from idea to submission — with structured guidance, clean architecture, and clear explanations.
-            </p>
-          </div>
-
-          <div className="bg-white rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-slate-100 p-10 relative overflow-hidden animate-slideUp">
-            {/* Decoration */}
-            <div className="absolute top-0 right-0 w-32 h-32 bg-blue-50 rounded-full blur-2xl -mr-10 -mt-10"></div>
+      {/* EDITORIAL: WHO WE ARE */}
+      <section className="py-24 bg-slate-50 border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
             
-            <ul className="space-y-6 text-slate-700 relative z-10 font-medium">
-              {[
-                "Final Year & Mini Projects (All Degrees)",
-                "Industry-level architecture & clean coding",
-                "Complete documentation + IEEE support",
-                "Transparent pricing. No hidden confusion",
-              ].map((item, i) => (
-                <li key={i} className="flex items-start gap-4">
-                  <div className="bg-blue-100 p-1 rounded-full shrink-0 mt-0.5">
-                    <CheckCircle className="text-blue-600 w-5 h-5" />
-                  </div>
-                  <span className="leading-relaxed">{item}</span>
-                </li>
-              ))}
-            </ul>
+            <div>
+              <h2 className="text-3xl md:text-4xl font-semibold text-slate-900 mb-6 tracking-tight">
+                Built for students who feel stuck in the academic gap.
+              </h2>
+              <div className="space-y-6 text-slate-600 text-lg leading-relaxed">
+                <p>
+                  Most computer science students struggle not because they lack capability, but because the gap between academic theory and building a full-stack, production-ready application is massive.
+                </p>
+                <p>
+                  That's where Shiksha Source steps in. We bridge this gap by providing high-quality codebases along with the necessary mentorship to understand every line of code.
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-2xl border border-slate-200 p-8 md:p-10 shadow-sm relative">
+              <h3 className="text-xl font-semibold text-slate-900 mb-6 border-b border-slate-100 pb-4">Our Deliverables</h3>
+              <ul className="space-y-5 text-slate-700 font-medium">
+                {[
+                  "Final Year & Mini Projects (All Degrees)",
+                  "Industry-level architecture & clean coding",
+                  "Complete documentation + IEEE support",
+                  "Transparent pricing. No hidden confusion",
+                ].map((item, i) => (
+                  <li key={i} className="flex items-start gap-4">
+                    <div className="bg-blue-50 text-blue-600 p-1.5 rounded shrink-0 mt-0.5 border border-blue-100">
+                      <CheckCircle size={16} strokeWidth={2.5} />
+                    </div>
+                    <span className="leading-relaxed">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            
           </div>
         </div>
       </section>
 
       {/* CORE VALUES */}
-      <section className="bg-white py-24 border-y border-slate-100">
-        <div className="max-w-6xl mx-auto px-6 text-center">
-          
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-blue-50 text-blue-600 mb-6">
-            <Award className="w-8 h-8" />
+      <section className="py-24 bg-white border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="mb-16 md:mb-24 md:flex md:items-end md:justify-between gap-8">
+            <div className="max-w-2xl">
+              <h2 className="text-3xl md:text-4xl font-semibold text-slate-900 tracking-tight mb-4">
+                What makes us different.
+              </h2>
+              <p className="text-lg text-slate-600">
+                We approach academic projects like real software engineering tasks.
+              </p>
+            </div>
           </div>
-          
-          <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-16">
-            What Makes Us Different
-          </h2>
 
           <div className="grid md:grid-cols-3 gap-8">
-            <div className="group bg-slate-50 p-10 rounded-3xl border border-slate-100 hover:shadow-xl hover:border-blue-100 hover:-translate-y-2 transition-all duration-300">
-              <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-sm group-hover:scale-110 transition-transform duration-300">
-                <Target className="text-blue-600 w-7 h-7" />
+            <div className="bg-slate-50 p-8 md:p-10 rounded-2xl border border-slate-200">
+              <div className="w-12 h-12 bg-white rounded-xl border border-slate-200 flex items-center justify-center mb-6 shadow-sm">
+                <Target className="text-slate-900 w-6 h-6" />
               </div>
-              <h3 className="font-bold text-xl text-slate-900 mb-3">Clarity First</h3>
-              <p className="text-slate-500 leading-relaxed">
-                You don’t just get a project — you understand every part of it.
+              <h3 className="font-semibold text-xl text-slate-900 mb-3">Clarity First</h3>
+              <p className="text-slate-600 leading-relaxed">
+                You don’t just get a zipped project file. You get architectural breakdowns so you understand the "why" and "how" behind every component.
               </p>
             </div>
 
-            <div className="group bg-slate-50 p-10 rounded-3xl border border-slate-100 hover:shadow-xl hover:border-blue-100 hover:-translate-y-2 transition-all duration-300">
-              <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-sm group-hover:scale-110 transition-transform duration-300">
-                <GraduationCap className="text-blue-600 w-7 h-7" />
+            <div className="bg-slate-50 p-8 md:p-10 rounded-2xl border border-slate-200">
+              <div className="w-12 h-12 bg-white rounded-xl border border-slate-200 flex items-center justify-center mb-6 shadow-sm">
+                <GraduationCap className="text-slate-900 w-6 h-6" />
               </div>
-              <h3 className="font-bold text-xl text-slate-900 mb-3">
-                Academic + Industry Balance
-              </h3>
-              <p className="text-slate-500 leading-relaxed">
-                Built to meet university standards and real-world expectations.
+              <h3 className="font-semibold text-xl text-slate-900 mb-3">Academic Balance</h3>
+              <p className="text-slate-600 leading-relaxed">
+                Our codebases are built to meet strict university evaluation standards while utilizing modern, real-world tech stacks (MERN, Python, AWS).
               </p>
             </div>
 
-            <div className="group bg-slate-50 p-10 rounded-3xl border border-slate-100 hover:shadow-xl hover:border-blue-100 hover:-translate-y-2 transition-all duration-300">
-              <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-sm group-hover:scale-110 transition-transform duration-300">
-                <Users className="text-blue-600 w-7 h-7" />
+            <div className="bg-slate-50 p-8 md:p-10 rounded-2xl border border-slate-200">
+              <div className="w-12 h-12 bg-white rounded-xl border border-slate-200 flex items-center justify-center mb-6 shadow-sm">
+                <Users className="text-slate-900 w-6 h-6" />
               </div>
-              <h3 className="font-bold text-xl text-slate-900 mb-3">
-                Continuous Support
-              </h3>
-              <p className="text-slate-500 leading-relaxed">
-                From topic selection to viva — we stay with you throughout.
+              <h3 className="font-semibold text-xl text-slate-900 mb-3">Continuous Support</h3>
+              <p className="text-slate-600 leading-relaxed">
+                From topic selection all the way to your final viva presentation, our technical team stays with you throughout the journey.
               </p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* TRUST SECTION */}
-      <section className="py-24 bg-slate-50">
-        <div className="max-w-5xl mx-auto px-6 text-center">
-          
-          <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-14">
-            Why Students Trust Us
-          </h2>
-
-          <div className="grid sm:grid-cols-2 gap-6 text-left">
-            {[
-              {
-                title: "Structured Process",
-                desc: "Clear roadmap from start to final submission.",
-              },
-              {
-                title: "Explanation-Based Learning",
-                desc: "You understand what you build — no blind copying.",
-              },
-              {
-                title: "Reliable Delivery",
-                desc: "Timely execution with proper testing and documentation.",
-              },
-              {
-                title: "Long-Term Value",
-                desc: "Skills that help in interviews, not just academics.",
-              },
-            ].map((item, i) => (
-              <div
-                key={i}
-                className="bg-white rounded-2xl p-8 border border-slate-100 hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] hover:border-blue-100 transition-all duration-300"
-              >
-                <h4 className="font-bold text-lg text-slate-900 mb-2">{item.title}</h4>
-                <p className="text-slate-500 leading-relaxed">
-                  {item.desc}
-                </p>
-              </div>
-            ))}
           </div>
         </div>
       </section>
 
       {/* TEAM */}
-      <section className="bg-white py-24 border-t border-slate-100">
-        <div className="max-w-6xl mx-auto px-6 text-center">
-          
-          <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4">
-            Meet The Team Behind Your Success
-          </h2>
+      <section className="py-24 bg-slate-50 border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 text-center">
+          <div className="max-w-2xl mx-auto mb-16">
+            <h2 className="text-3xl md:text-4xl font-semibold text-slate-900 tracking-tight mb-4">
+              Meet the engineering team.
+            </h2>
+            <p className="text-lg text-slate-600">
+              The experts who don’t just build your projects — they guide you to understand them.
+            </p>
+          </div>
 
-          <p className="text-slate-500 text-lg max-w-2xl mx-auto mb-16">
-            Experts who don’t just build projects — they guide you to understand them.
-          </p>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
             {[
-              {
-                name: "Vinay Kumar",
-                role: "Sr. Full Stack Developer",
-                img: "/Images/team1.jpg",
-              },
-              {
-                name: "Nachiketa",
-                role: "Full Stack Developer",
-                img: "/Images/team2.jpg",
-              },
-              {
-                name: "Kishore MB",
-                role: "AI/ML Mentor",
-                img: "/Images/team3.jpg",
-              },
-              {
-                name: "Dilip",
-                role: "UX/UI Designer",
-                img: "/Images/team4.jpg",
-              },
-              {
-                name: "Diksha Kumari",
-                role: "Software Engineer",
-                img: "/Images/team5.jpg",
-              },
+              { name: "Vinay Kumar", role: "Sr. Full Stack Dev", img: "/Images/team1.jpg" },
+              { name: "Nachiketa", role: "Full Stack Dev", img: "/Images/team2.jpg" },
+              { name: "Kishore MB", role: "AI/ML Mentor", img: "/Images/team3.jpg" },
+              { name: "Dilip", role: "UX/UI Designer", img: "/Images/team4.jpg" },
+              { name: "Diksha Kumari", role: "Software Engineer", img: "/Images/team5.jpg" },
             ].map((member, i) => (
-              <div
-                key={i}
-                className="group bg-slate-50 rounded-3xl p-8 border border-slate-100 hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] hover:-translate-y-2 transition-all duration-300"
-              >
-                <div className="w-28 h-28 mx-auto mb-6 rounded-full overflow-hidden border-4 border-white shadow-md">
+              <div key={i} className="flex flex-col items-center group">
+                <div className="w-24 h-24 mb-5 rounded-full overflow-hidden border border-slate-200 bg-white shadow-sm">
                   <img
                     src={member.img}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    className="w-full h-full object-cover grayscale opacity-90 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500"
                     alt={member.name}
-                    onError={(e) => { e.target.src = "https://ui-avatars.com/api/?name=" + encodeURIComponent(member.name) + "&background=random"; }}
+                    onError={(e) => { e.target.src = "https://ui-avatars.com/api/?name=" + encodeURIComponent(member.name) + "&background=F8FAFC&color=0F172A"; }}
                   />
                 </div>
-                <h3 className="font-bold text-xl text-slate-900">{member.name}</h3>
-                <p className="text-blue-600 font-semibold text-sm mb-4">
+                <h3 className="font-semibold text-slate-900 text-center">{member.name}</h3>
+                <p className="text-slate-500 text-sm text-center mt-1">
                   {member.role}
-                </p>
-                <p className="text-slate-500 text-sm leading-relaxed">
-                  Helping students build, understand, and confidently present projects.
                 </p>
               </div>
             ))}
@@ -236,26 +171,22 @@ const AboutUs = () => {
       </section>
 
       {/* CTA */}
-      <section className="bg-blue-600 py-24 text-center text-white relative overflow-hidden">
-        <div className="absolute top-0 right-0 -mt-20 -mr-20 w-80 h-80 bg-blue-500 rounded-full blur-3xl opacity-50"></div>
-        <div className="absolute bottom-0 left-0 -mb-20 -ml-20 w-72 h-72 bg-indigo-500 rounded-full blur-3xl opacity-50"></div>
-
-        <div className="relative z-10 max-w-3xl mx-auto px-6">
-          <h2 className="text-3xl md:text-5xl font-extrabold mb-6 tracking-tight">
-            Ready To Complete Your Project Without Stress?
+      <section className="bg-slate-900 py-24 text-center border-t border-slate-800">
+        <div className="max-w-3xl mx-auto px-6">
+          <h2 className="text-3xl md:text-4xl font-semibold text-white tracking-tight mb-6">
+            Ready to secure your grades?
           </h2>
-
-          <p className="mb-10 text-blue-100 text-lg md:text-xl font-medium">
-            Get clarity, guidance, and a structured plan — before you even start.
+          <p className="text-slate-400 text-lg mb-10 max-w-xl mx-auto leading-relaxed">
+            Get absolute clarity, technical guidance, and a structured delivery plan before you even write your first line of code.
           </p>
-
+          
           <a
             href="https://wa.me/919482384644"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center bg-white text-blue-600 px-8 py-4 rounded-xl font-bold text-lg hover:bg-slate-50 hover:shadow-xl transition-all duration-300 hover:-translate-y-1 active:scale-95"
+            className="inline-flex items-center gap-2 bg-white text-slate-900 px-6 py-3.5 rounded-lg font-medium hover:bg-slate-100 transition-colors"
           >
-            Get Your Project Plan →
+            Discuss Your Project <ArrowRight size={18} />
           </a>
         </div>
       </section>

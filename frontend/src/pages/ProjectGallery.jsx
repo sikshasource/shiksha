@@ -1,9 +1,16 @@
 import React, { useState, useEffect } from "react";
-import { ChevronLeft, ChevronRight, X, Sparkles } from "lucide-react";
+import { ChevronLeft, ChevronRight, X, Sparkles, ArrowRight } from "lucide-react";
+import NavBar from "../components/NavBar";
+import Footer from "../components/Footer";
 
 export default function ProjectGallerySlider() {
   const [current, setCurrent] = useState(0);
   const [selectedImage, setSelectedImage] = useState(null);
+
+  // Scroll to top on mount
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const projects = [
     {
@@ -47,7 +54,7 @@ export default function ProjectGallerySlider() {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrent((prev) => (prev + 1) % projects.length);
-    }, 20000);
+    }, 10000); // 10 seconds per slide
     return () => clearInterval(interval);
   }, [projects.length]);
 
@@ -70,170 +77,140 @@ export default function ProjectGallerySlider() {
   };
 
   return (
-    <>
-      <section className="relative py-28 bg-white overflow-hidden">
-        {/* Background Accents */}
-        <div className="absolute top-0 left-0 w-80 h-80 bg-blue-50 rounded-full blur-3xl opacity-50 pointer-events-none"></div>
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-indigo-50 rounded-full blur-3xl opacity-50 pointer-events-none"></div>
+    <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-blue-100 selection:text-blue-900 flex flex-col">
+      <NavBar />
+      
+      <main className="flex-1 pt-32 pb-24 lg:pt-40 lg:pb-32 bg-slate-50 border-b border-slate-100 relative">
+        {/* Subtle grid background */}
+        <div className="absolute inset-0 z-0 opacity-[0.02] pointer-events-none" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23000000\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")' }}></div>
 
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
           
           {/* Header */}
-          <div className="text-center mb-16 animate-slideUp">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 border border-blue-100 text-blue-600 font-semibold text-sm mb-6">
-              <Sparkles className="w-4 h-4" />
-              Real Work. Real Results.
-            </div>
-
-            <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 leading-tight tracking-tight">
-              Projects That{" "}
-              <span className="text-blue-600">
-                Actually Got Approved
-              </span>
-            </h2>
-
-            <p className="mt-6 text-slate-500 max-w-2xl mx-auto text-lg leading-relaxed">
-              These aren’t templates. These are real student projects —
-              completed, explained, and successfully submitted with confidence.
+          <div className="max-w-2xl mb-16">
+            <h1 className="text-4xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-6">
+              Projects that passed with distinction.
+            </h1>
+            <p className="text-lg text-slate-600 leading-relaxed">
+              Explore real academic deliverables built by our team for students. High-quality codebases, proper documentation, and successful vivas.
             </p>
           </div>
 
           {/* Main Card Carousel */}
-          <div className="relative max-w-6xl mx-auto">
-            <div className="group bg-white rounded-3xl shadow-[0_20px_60px_rgb(0,0,0,0.05)] border border-slate-100 p-8 md:p-12 grid md:grid-cols-2 gap-12 items-center transition-all duration-500 hover:shadow-[0_20px_60px_rgb(0,0,0,0.08)]">
+          <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+            <div className="grid lg:grid-cols-2">
               
               {/* Images Grid */}
-              <div className="grid grid-cols-2 gap-4">
-                {projects[current].images.map((img, index) => (
-                  <div 
-                    key={index}
-                    className={`overflow-hidden rounded-2xl shadow-sm border border-slate-100 cursor-pointer ${index === 0 ? 'col-span-2 h-64' : 'h-32'}`}
-                    onClick={() => setSelectedImage(img)}
-                  >
-                    <img
-                      src={img}
-                      alt="Project Screenshot"
-                      className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
-                      onError={(e) => { e.target.src = "https://via.placeholder.com/600x400?text=Project+Preview"; }}
-                    />
-                  </div>
-                ))}
+              <div className="p-8 lg:p-12 bg-slate-50 border-r border-slate-200 flex flex-col justify-center">
+                <div className="grid grid-cols-2 gap-4">
+                  {projects[current].images.map((img, index) => (
+                    <div 
+                      key={index}
+                      className={`overflow-hidden rounded-xl border border-slate-200 bg-white cursor-pointer group ${index === 0 ? 'col-span-2 aspect-video' : 'aspect-video'}`}
+                      onClick={() => setSelectedImage(img)}
+                    >
+                      <img
+                        src={img}
+                        alt="Project Screenshot"
+                        className="w-full h-full object-cover opacity-90 mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
+                        onError={(e) => { e.target.src = "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800"; }}
+                      />
+                    </div>
+                  ))}
+                </div>
               </div>
 
               {/* Content Panel */}
-              <div className="flex flex-col justify-center h-full">
-                <h3 className="text-3xl font-bold text-slate-900 mb-4 leading-tight">
+              <div className="p-8 lg:p-12 flex flex-col justify-center relative">
+                
+                {/* Badges */}
+                <div className="flex flex-wrap gap-2 mb-6">
+                  <span className="px-3 py-1 rounded bg-slate-100 text-slate-600 text-xs font-semibold border border-slate-200 flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Fully Explained
+                  </span>
+                  <span className="px-3 py-1 rounded bg-slate-100 text-slate-600 text-xs font-semibold border border-slate-200 flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Viva Ready
+                  </span>
+                </div>
+
+                <h3 className="text-3xl font-semibold text-slate-900 mb-4 leading-tight">
                   {projects[current].title}
                 </h3>
 
-                <p className="text-slate-500 text-lg leading-relaxed mb-8">
+                <p className="text-slate-600 text-lg leading-relaxed mb-10">
                   {projects[current].description}
                 </p>
 
-                {/* Trust badges */}
-                <div className="flex flex-wrap gap-3 mb-8">
-                  <span className="bg-blue-50 text-blue-700 px-4 py-2 rounded-xl text-sm font-semibold border border-blue-100 flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-blue-500"></span> Fully Explained
-                  </span>
-                  <span className="bg-emerald-50 text-emerald-700 px-4 py-2 rounded-xl text-sm font-semibold border border-emerald-100 flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500"></span> Viva Ready
-                  </span>
-                  <span className="bg-indigo-50 text-indigo-700 px-4 py-2 rounded-xl text-sm font-semibold border border-indigo-100 flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-indigo-500"></span> Approved
-                  </span>
+                {/* Student Attribution */}
+                <div className="mt-auto">
+                  <div className="text-sm font-medium text-slate-400 mb-2 uppercase tracking-wide">Delivered To</div>
+                  <div className="inline-flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-700 font-bold">
+                      {projects[current].student.charAt(0)}
+                    </div>
+                    <div>
+                      <span className="font-semibold text-slate-900 block">{projects[current].student}</span>
+                      <span className="text-xs text-slate-500">Verified Student</span>
+                    </div>
+                  </div>
                 </div>
 
-                {/* Student Attribution */}
-                <div className="mt-auto inline-flex items-center gap-3 bg-slate-50 px-5 py-3 rounded-2xl border border-slate-100 w-fit">
-                  <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 font-bold text-lg">
-                    {projects[current].student.charAt(0)}
-                  </div>
-                  <div>
-                    <p className="text-xs text-slate-400 font-medium uppercase tracking-wider">Developed for</p>
-                    <p className="text-slate-900 font-semibold">{projects[current].student}</p>
-                  </div>
+                {/* Carousel Controls */}
+                <div className="absolute bottom-8 right-8 lg:bottom-12 lg:right-12 flex gap-3">
+                  <button
+                    onClick={prevSlide}
+                    className="w-10 h-10 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 flex items-center justify-center text-slate-600 transition-colors"
+                  >
+                    <ChevronLeft size={20} />
+                  </button>
+                  <button
+                    onClick={nextSlide}
+                    className="w-10 h-10 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 flex items-center justify-center text-slate-600 transition-colors"
+                  >
+                    <ChevronRight size={20} />
+                  </button>
                 </div>
+                
               </div>
             </div>
-
-            {/* Navigation Controls */}
-            <button
-              onClick={prevSlide}
-              className="absolute -left-5 md:-left-8 top-1/2 -translate-y-1/2 bg-white text-slate-600 shadow-[0_8px_30px_rgb(0,0,0,0.12)] p-4 rounded-full hover:bg-blue-600 hover:text-white transition-all duration-300 active:scale-95 border border-slate-100 z-20"
-            >
-              <ChevronLeft size={24} />
-            </button>
-
-            <button
-              onClick={nextSlide}
-              className="absolute -right-5 md:-right-8 top-1/2 -translate-y-1/2 bg-white text-slate-600 shadow-[0_8px_30px_rgb(0,0,0,0.12)] p-4 rounded-full hover:bg-blue-600 hover:text-white transition-all duration-300 active:scale-95 border border-slate-100 z-20"
-            >
-              <ChevronRight size={24} />
-            </button>
-
-            {/* Pagination Dots */}
-            <div className="flex justify-center mt-12 gap-3">
-              {projects.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setCurrent(index)}
-                  className={`h-2.5 rounded-full transition-all duration-300 ${
-                    current === index
-                      ? "bg-blue-600 w-8"
-                      : "bg-slate-200 w-2.5 hover:bg-blue-300"
-                  }`}
-                  aria-label={`Go to slide ${index + 1}`}
-                />
-              ))}
-            </div>
+          </div>
+          
+          {/* Slider Dots */}
+          <div className="flex justify-center gap-2 mt-8">
+            {projects.map((_, idx) => (
+              <button
+                key={idx}
+                onClick={() => setCurrent(idx)}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  current === idx ? "w-8 bg-slate-900" : "w-2 bg-slate-300 hover:bg-slate-400"
+                }`}
+              />
+            ))}
           </div>
 
-          {/* Bottom CTA (ADDED FOR CONVERSION) */}
-          <div className="text-center mt-24 max-w-2xl mx-auto bg-slate-50 rounded-3xl p-10 border border-slate-100">
-            <h3 className="text-2xl font-bold text-slate-900 mb-3">
-              Want a Project Like This?
-            </h3>
-            <p className="text-slate-500 text-lg mb-8">
-              Get your personalized project plan with complete guidance from start to finish.
-            </p>
-
-            <a
-              href="https://wa.me/919482384644"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-slate-900 text-white px-8 py-4 rounded-xl font-bold hover:bg-blue-600 transition-all duration-300 shadow-lg shadow-slate-200 hover:-translate-y-1 active:scale-95"
-            >
-              Get My Project Plan <ChevronRight className="w-5 h-5" />
-            </a>
-          </div>
         </div>
-      </section>
+      </main>
 
-      {/* IMAGE MODAL */}
+      {/* Lightbox Overlay */}
       {selectedImage && (
-        <div
-          onClick={() => setSelectedImage(null)}
-          className="fixed inset-0 bg-slate-900/90 backdrop-blur-md flex items-center justify-center z-[100] p-6 animate-fadeIn"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative max-w-5xl w-full"
+        <div className="fixed inset-0 z-50 bg-slate-900/95 backdrop-blur-sm flex items-center justify-center p-4 md:p-12 animate-fadeIn">
+          <button
+            onClick={() => setSelectedImage(null)}
+            className="absolute top-6 right-6 w-12 h-12 bg-white/10 hover:bg-white/20 text-white rounded-full flex items-center justify-center transition-colors"
           >
-            <button
-              onClick={() => setSelectedImage(null)}
-              className="absolute -top-12 right-0 text-white hover:text-blue-400 transition-colors bg-white/10 p-2 rounded-full backdrop-blur-sm"
-            >
-              <X size={24} />
-            </button>
+            <X size={24} />
+          </button>
 
-            <img
-              src={selectedImage}
-              alt="Project Full Preview"
-              className="w-full max-h-[85vh] object-contain rounded-2xl shadow-2xl"
-            />
-          </div>
+          <img
+            src={selectedImage}
+            alt="Expanded view"
+            className="max-w-full max-h-full rounded-lg shadow-2xl object-contain border border-white/10"
+            onError={(e) => { e.target.src = "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200"; }}
+          />
         </div>
       )}
-    </>
+
+      <Footer />
+    </div>
   );
 }
