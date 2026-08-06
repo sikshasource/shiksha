@@ -193,14 +193,24 @@ const AboutUs = () => {
                 img: "/Images/team1.jpg",
               },
               {
-                name: "Sneha",
-                role: "Product Manager",
+                name: "Nachiketa",
+                role: "Full Stack Developer",
                 img: "/Images/team2.jpg",
               },
               {
                 name: "Kishore MB",
                 role: "AI/ML Mentor",
                 img: "/Images/team3.jpg",
+              },
+              {
+                name: "Dilip",
+                role: "UX/UI Designer",
+                img: "/Images/team4.jpg",
+              },
+              {
+                name: "Diksha Kumari",
+                role: "Software Engineer",
+                img: "/Images/team5.jpg",
               },
             ].map((member, i) => (
               <div
