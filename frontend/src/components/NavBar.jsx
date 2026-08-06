@@ -69,13 +69,14 @@ const NavBar = () => {
   };
 
   return (
-    <nav 
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled 
-          ? "bg-white/90 backdrop-blur-lg border-b border-slate-200 shadow-sm py-0" 
-          : "bg-white border-b border-slate-100 py-1"
-      }`}
-    >
+    <>
+      <nav 
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          scrolled 
+            ? "bg-white/90 backdrop-blur-lg border-b border-slate-200 shadow-sm py-0" 
+            : "bg-white border-b border-slate-100 py-1"
+        }`}
+      >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         
         {/* LOGO */}
@@ -255,9 +256,11 @@ const NavBar = () => {
         </button>
       </div>
 
+      </nav>
+
       {/* MOBILE MENU FULL SCREEN OVERLAY */}
       <div
-        className={`fixed inset-0 top-[64px] bg-white z-40 transform transition-transform duration-300 ease-in-out ${
+        className={`fixed inset-0 bg-white z-40 transform transition-transform duration-300 ease-in-out pt-20 ${
           mobileMenu ? "translate-x-0" : "-translate-x-full"
         } md:hidden overflow-y-auto pb-20`}
       >
@@ -328,7 +331,7 @@ const NavBar = () => {
 
         </div>
       </div>
-    </nav>
+    </>
   );
 };
 
