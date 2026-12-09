@@ -1,20 +1,21 @@
-import React, { useState, useEffect, useRef, useMemo } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import axios from "axios";
-import { Sparkles, X, MessageSquare, Send } from "lucide-react";
-import FavIcon from "/ChatBot-Ico.png"; // from public/Fav.png
+import { Sparkles, X, Send } from "lucide-react";
+import openDialogFrom from "../motion/openDialogFrom";
+import Dialog from "./ui/Dialog";
 
 const API_URL = "https://shiksha-chatbot.onrender.com/chat";
 
 // Shiksha icon using your favicon image
-function ShikshaIcon({ size = 20 }) {
+function ShikshaIcon({ size = 20, className = "" }) {
   return (
     <div
-      className="flex items-center justify-center rounded-full bg-white shadow-md overflow-hidden flex-shrink-0"
+      className={`flex items-center justify-center rounded-full bg-white overflow-hidden shrink-0 ${className}`}
       style={{ width: size, height: size }}
     >
       <img
-        src={FavIcon}
-        alt="Shiksha Source"
+        src="/ChatBot-Ico.png"
+        alt=""
         className="w-full h-full object-contain p-0.5"
       />
     </div>
@@ -25,7 +26,7 @@ function SuggestionPill({ label, onClick }) {
   return (
     <button
       onClick={() => onClick(label)}
-      className="inline-flex items-center px-3 py-1.5 rounded-full border border-blue-200/60 bg-blue-50/50 backdrop-blur-sm text-xs font-medium text-blue-700 hover:bg-blue-100 hover:border-blue-300 transition-all duration-300 whitespace-nowrap active:scale-95"
+      className="inline-flex items-center px-3 py-1.5 min-h-9 rounded-lg border border-blue-200/60 bg-blue-50/50 backdrop-blur-sm text-xs font-medium text-blue-700 hover:bg-blue-100 hover:border-blue-300 transition-colors duration-[var(--motion-control)] text-left"
     >
       {label}
     </button>
@@ -38,19 +39,16 @@ export default function ChatWidget() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   
-  // Floating button position handling (optional: just fix it to bottom right for mobile)
-  const [position, setPosition] = useState({ x: 24, y: 24 });
   const messagesEndRef = useRef(null);
 
   // Auto-scroll
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    messagesEndRef.current?.scrollIntoView({ block: "nearest" });
   }, [messages]);
 
-  // Welcome message
-  useEffect(() => {
-    if (open && messages.length === 0) {
-      setMessages([
+  function openChat() {
+    setOpen(true);
+    setMessages((current) => current.length ? current : [
         {
           role: "assistant",
           text: "Hi! I'm Shiksha AI ✨\n\nI can help you build your final year project, choose the right technology stack, or guide you on documentation and vivas. How can I assist you today?",
@@ -59,9 +57,8 @@ export default function ChatWidget() {
             minute: "2-digit",
           }),
         },
-      ]);
-    }
-  }, [open, messages.length]);
+    ]);
+  }
 
   const appendMessage = (role, text) => {
     setMessages((m) => [
@@ -143,63 +140,42 @@ export default function ChatWidget() {
 
   return (
     <>
-      {/* Floating Button */}
-      <div
-        className={`fixed z-50 transition-all duration-500 ease-in-out ${open ? 'opacity-0 scale-50 pointer-events-none' : 'opacity-100 scale-100'}`}
-        style={{ bottom: position.y, right: position.x }}
+      <button
+        type="button" className="chat-launcher ui-button" onClick={(event) => openDialogFrom(event, openChat)}
+        aria-label="Ask Shiksha AI" aria-haspopup="dialog" aria-expanded={open} aria-controls="shiksha-chat"
       >
-        <button
-          onClick={() => setOpen(true)}
-          className="group flex items-center justify-center w-14 h-14 sm:w-auto sm:h-auto sm:px-5 sm:py-3.5 bg-slate-900 text-white rounded-full shadow-2xl shadow-blue-900/20 hover:scale-105 hover:bg-slate-800 transition-all duration-300 ring-4 ring-slate-900/10"
-        >
-          <ShikshaIcon size={24} className="sm:mr-3" />
-          <span className="hidden sm:inline font-semibold tracking-wide ml-3">
-            Ask Shiksha AI
-          </span>
-          <Sparkles className="hidden sm:block w-4 h-4 ml-2 text-blue-400 group-hover:text-blue-300 transition-colors animate-pulse" />
-        </button>
-      </div>
+        <ShikshaIcon size={24} />
+        <span>Ask Shiksha AI</span>
+      </button>
 
-      {/* Chat Window Overlay (Mobile Only) */}
-      <div 
-        className={`fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-40 sm:hidden transition-opacity duration-300 ${open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
-        onClick={() => setOpen(false)}
-      />
-
-      {/* Chat Window */}
-      <div
-        className={`fixed z-50 flex flex-col bg-white sm:rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.15)] sm:border border-slate-200 transition-all duration-500 ease-out origin-bottom-right
-          ${open ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-8 pointer-events-none'}
-          bottom-0 right-0 w-full h-[85vh] sm:bottom-6 sm:right-6 sm:w-[400px] sm:h-[600px]`}
-      >
+      <Dialog open={open} onClose={() => setOpen(false)} id="shiksha-chat" aria-labelledby="chat-title" className="chat-dialog" dismissOnBackdrop>
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 bg-slate-900 text-white sm:rounded-t-2xl relative overflow-hidden">
-          {/* Subtle bg glow */}
-          
           <div className="flex items-center gap-4 relative z-10">
             <div className="relative">
               <ShikshaIcon size={36} />
               <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-slate-900 rounded-full"></div>
             </div>
             <div className="flex flex-col">
-              <span className="font-bold text-base tracking-wide flex items-center gap-1.5">
+              <span id="chat-title" className="font-bold text-base tracking-wide flex items-center gap-1.5">
                 Shiksha AI <Sparkles className="w-3.5 h-3.5 text-blue-400" />
               </span>
-              <span className="text-[11px] text-slate-400 font-medium tracking-wide uppercase">
+              <span className="text-xs text-slate-300">
                 Usually responds instantly
               </span>
             </div>
           </div>
           <button
+            type="button" aria-label="Close chat"
             onClick={() => setOpen(false)}
-            className="p-2 rounded-full hover:bg-white/10 transition-colors relative z-10 active:scale-95"
+            className="grid min-h-11 min-w-11 place-items-center rounded-lg hover:bg-white/10 transition-colors"
           >
             <X className="w-5 h-5 text-slate-300" />
           </button>
         </div>
 
         {/* Messages */}
-        <div className="flex-1 overflow-y-auto px-4 py-5 space-y-4 bg-slate-50/50">
+        <div role="log" aria-label="Chat messages" className="flex-1 min-h-0 overflow-y-auto px-4 py-5 space-y-4 bg-slate-50/50">
           {messages.map((m, i) => (
             <div
               key={i}
@@ -224,7 +200,7 @@ export default function ChatWidget() {
                   <p className="whitespace-pre-wrap font-medium">{m.text}</p>
                 </div>
                 <p
-                  className={`text-[10px] font-medium text-slate-400 mt-1.5 ${
+                  className={`text-xs font-medium text-slate-500 mt-1.5 ${
                     m.role === "user" ? "text-right" : "text-left ml-1"
                   }`}
                 >
@@ -238,9 +214,9 @@ export default function ChatWidget() {
             <div className="flex justify-start animate-fadeIn">
               <div className="bg-white text-slate-500 border border-slate-200 rounded-2xl rounded-bl-sm px-4 py-3 text-xs flex items-center gap-2 shadow-sm">
                 <div className="flex gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-bounce" style={{ animationDelay: '0ms' }} />
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-bounce" style={{ animationDelay: '150ms' }} />
-                  <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-bounce" style={{ animationDelay: '300ms' }} />
+                  <span className="w-1.5 h-1.5 rounded-full bg-blue-500 motion-skeleton" style={{ animationDelay: '0ms' }} />
+                  <span className="w-1.5 h-1.5 rounded-full bg-blue-500 motion-skeleton" style={{ animationDelay: '150ms' }} />
+                  <span className="w-1.5 h-1.5 rounded-full bg-blue-500 motion-skeleton" style={{ animationDelay: '300ms' }} />
                 </div>
               </div>
             </div>
@@ -252,10 +228,10 @@ export default function ChatWidget() {
         {/* Suggestions */}
         {suggestionLabels.length > 0 && (
           <div className="px-4 py-3 bg-white border-t border-slate-100 shadow-[0_-4px_20px_rgba(0,0,0,0.02)] relative z-10">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">
+            <p className="text-xs font-semibold text-slate-600 mb-2">
               Suggested Questions
             </p>
-            <div className="flex flex-wrap gap-2 overflow-x-auto pb-1 scrollbar-hide">
+            <div className="flex flex-wrap gap-2">
               {suggestionLabels.map((label) => (
                 <SuggestionPill
                   key={label}
@@ -271,6 +247,7 @@ export default function ChatWidget() {
         <div className="p-3 sm:p-4 bg-white sm:rounded-b-2xl border-t border-slate-100">
           <div className="flex items-end gap-2 bg-slate-50 border border-slate-200 rounded-2xl p-1.5 focus-within:ring-2 focus-within:ring-blue-500/20 focus-within:border-blue-500 transition-all">
             <textarea
+              aria-label="Message"
               rows={1}
               className="flex-1 max-h-32 resize-none bg-transparent px-3 py-2.5 text-sm text-slate-800 placeholder-slate-400 focus:outline-none"
               placeholder="Type your message..."
@@ -281,7 +258,7 @@ export default function ChatWidget() {
                 e.target.style.height = Math.min(e.target.scrollHeight, 128) + 'px';
               }}
               onKeyDown={(e) => {
-                if (e.key === "Enter" && !e.shiftKey) {
+                if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
                   e.preventDefault();
                   sendMessage();
                 }
@@ -289,15 +266,16 @@ export default function ChatWidget() {
               disabled={loading}
             />
             <button
+              type="button" aria-label="Send message"
               onClick={() => sendMessage()}
               disabled={loading || !input.trim()}
-              className="flex-shrink-0 flex items-center justify-center w-10 h-10 mb-0.5 rounded-xl bg-blue-600 text-white shadow-md shadow-blue-600/20 hover:bg-blue-700 disabled:opacity-50 disabled:shadow-none transition-all active:scale-95"
+              className="flex-shrink-0 flex items-center justify-center w-11 h-11 mb-0.5 rounded-xl bg-blue-600 text-white shadow-md shadow-blue-600/20 hover:bg-blue-700 disabled:opacity-50 disabled:shadow-none transition-all active:scale-95"
             >
               <Send className="w-4 h-4 ml-0.5" />
             </button>
           </div>
         </div>
-      </div>
+      </Dialog>
     </>
   );
 }

@@ -1,222 +1,85 @@
-import React, { useState } from "react";
+import { useRef, useState } from "react";
+import { LoaderCircle } from "lucide-react";
+import { topics } from "../content/topics";
 
-const CustomProject = () => {
-  const [loading, setLoading] = useState(false);
+const budgets = ["To be discussed", "₹2,000 - ₹4,000", "₹4,000 - ₹6,000", "₹6,000 - ₹10,000", "₹10,000+"];
 
-  const [formData, setFormData] = useState({
-    name: "",
-    domain: "",
-    budget: "",
-    description: "",
-  });
+export default function CustomProject({ project = "" }) {
+  const [submission, setSubmission] = useState({ phase: "idle", message: "" });
+  const inFlight = useRef(false);
+  const submitting = submission.phase === "pending";
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setLoading(true);
-
-    try {
-      const response = await fetch(
-        "https://shiksha-l2iu.onrender.com/api/custom-project",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(formData),
-        }
-      );
-
-      const data = await response.json();
-
-      if (response.ok) {
-        alert("Request submitted successfully!");
-        setFormData({
-          name: "",
-          domain: "",
-          budget: "",
-          description: "",
-        });
-      } else {
-        alert(data.message || "Something went wrong");
-      }
-    } catch (error) {
-      alert("Server error");
+  async function handleSubmit(event) {
+    event.preventDefault();
+    if (inFlight.current) return;
+    const form = event.currentTarget;
+    const fields = new FormData(form);
+    const value = (name) => String(fields.get(name) ?? "").trim();
+    if (!value("email") && !value("phone")) {
+      setSubmission({ phase: "error", message: "Enter an email address or phone number so we can reply." });
+      form.elements.email.focus();
+      return;
+    }
+    if (!value("name") || !value("description")) {
+      setSubmission({ phase: "error", message: "Enter your name and describe your project requirements." });
+      form.elements[!value("name") ? "name" : "description"].focus();
+      return;
     }
 
-    setLoading(false);
-  };
+    const additionalDetails = [
+      ["Reply email", "email"], ["Reply phone", "phone"], ["College", "college"], ["Course", "course"], ["Project idea", "project"], ["Expected timeline", "timeline"],
+    ].filter(([, name]) => value(name)).map(([label, name]) => `${label}: ${value(name)}`);
+    const payload = {
+      name: value("name"),
+      domain: value("domain"),
+      budget: value("budget"),
+      description: [value("description"), ...additionalDetails].join("\n"),
+    };
+
+    inFlight.current = true;
+    setSubmission({ phase: "pending", message: "" });
+    try {
+      const response = await fetch("https://shiksha-l2iu.onrender.com/api/custom-project", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!response.ok) {
+        const detail = await response.json().catch(() => null);
+        throw new Error(detail?.message || "We couldn’t send your enquiry. Please try again or contact us on WhatsApp.");
+      }
+      form.reset();
+      setSubmission({ phase: "success", message: "Your enquiry was sent. The team can use the contact details you provided to reply." });
+    } catch (error) {
+      setSubmission({ phase: "error", message: error instanceof TypeError ? "The enquiry service is unavailable. Try again or contact us on WhatsApp." : error.message });
+    } finally {
+      inFlight.current = false;
+    }
+  }
 
   return (
-    <section
-      id="custom-project"
-      className="relative py-28 bg-slate-50 overflow-hidden"
-    >
-      {/* background accents */}
-      <div className="absolute top-0 left-0 w-72 h-72 bg-blue-100 rounded-full blur-3xl opacity-30 -z-10"></div>
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-indigo-100 rounded-full blur-3xl opacity-30 -z-10"></div>
-
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Header */}
-        <div className="text-center mb-20">
-          <p className="text-xs uppercase tracking-[0.25em] text-blue-700 mb-4 font-semibold">
-            Start Your Project
-          </p>
-
-          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight">
-            Tell Us Your Idea —{" "}
-            <span className="text-blue-700">We’ll Build It With You</span>
-          </h2>
-
-          <p className="mt-5 text-gray-600 max-w-2xl mx-auto text-lg leading-relaxed">
-            Share your requirements and get a clear roadmap, pricing, and expert
-            guidance — no confusion, no guesswork.
-          </p>
-        </div>
-
-        {/* Main Card */}
-        <div className="bg-white border border-gray-100 rounded-2xl shadow-xl p-10 md:p-14 grid md:grid-cols-2 gap-14">
-          
-          {/* LEFT */}
-          <div className="flex flex-col justify-center space-y-10">
-            
-            <div>
-              <h3 className="text-xl font-semibold text-slate-900 mb-6">
-                What You’ll Get
-              </h3>
-
-              <ul className="space-y-5 text-gray-600 text-sm leading-relaxed">
-                <li className="flex items-start gap-3">
-                  <span className="mt-1 w-2 h-2 rounded-full bg-blue-600"></span>
-                  A complete project roadmap tailored to your syllabus
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-1 w-2 h-2 rounded-full bg-blue-600"></span>
-                  Full documentation (IEEE paper + report + PPT)
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-1 w-2 h-2 rounded-full bg-blue-600"></span>
-                  Step-by-step explanation for viva and interviews
-                </li>
-                <li className="flex items-start gap-3">
-                  <span className="mt-1 w-2 h-2 rounded-full bg-blue-600"></span>
-                  Deployment + live demo support
-                </li>
-              </ul>
-            </div>
-
-            {/* Trust Box */}
-            <div className="bg-blue-50 border border-blue-100 rounded-xl p-6">
-              <h4 className="font-semibold text-blue-900">
-                ⚡ Fast Response Guarantee
-              </h4>
-              <p className="text-sm text-blue-800 mt-2">
-                Get your project roadmap, scope, and pricing within 24 hours.
-              </p>
-            </div>
-
-            {/* Micro Trust */}
-            <p className="text-xs text-gray-500">
-              No spam. No pressure. Just clear guidance.
-            </p>
-          </div>
-
-          {/* RIGHT FORM */}
-          <form onSubmit={handleSubmit} className="space-y-6">
-            
-            <div>
-              <label className="block text-sm mb-2 text-gray-700 font-semibold">
-                Your Name
-              </label>
-              <input
-                type="text"
-                name="name"
-                required
-                value={formData.name}
-                onChange={handleChange}
-                placeholder="Enter your full name"
-                className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none transition"
-              />
-            </div>
-
-            <div>
-              <label className="block text-sm mb-2 text-gray-700 font-semibold">
-                Project Domain
-              </label>
-              <select
-                name="domain"
-                required
-                value={formData.domain}
-                onChange={handleChange}
-                className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none transition"
-              >
-                <option value="">Select Domain</option>
-                <option>Artificial Intelligence</option>
-                <option>Web Development</option>
-                <option>Cyber Security</option>
-                <option>Mobile Application</option>
-                <option>Cloud Computing</option>
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-sm mb-2 text-gray-700 font-semibold">
-                Budget Range
-              </label>
-              <select
-                name="budget"
-                required
-                value={formData.budget}
-                onChange={handleChange}
-                className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none transition"
-              >
-                <option value="">Select Budget</option>
-                <option>₹2,000 - ₹4,000</option>
-                <option>₹4,000 - ₹6,000</option>
-                <option>₹6,000 - ₹10,000</option>
-                <option>₹10,000+</option>
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-sm mb-2 text-gray-700 font-semibold">
-                Project Description
-              </label>
-              <textarea
-                name="description"
-                required
-                value={formData.description}
-                onChange={handleChange}
-                rows="4"
-                placeholder="Briefly explain your idea or requirements"
-                className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-600 focus:border-blue-600 outline-none transition resize-none"
-              />
-            </div>
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-300 shadow-lg hover:-translate-y-1"
-            >
-              {loading ? "Submitting..." : "Get My Project Plan →"}
-            </button>
-
-            {/* Trust line */}
-            <p className="text-xs text-gray-500 text-center">
-              Free consultation. No commitment required.
-            </p>
-          </form>
-        </div>
+    <form onSubmit={handleSubmit} className="ui-card marketing-form" aria-labelledby="enquiry-title" aria-busy={submitting}>
+      <h2 id="enquiry-title">Tell us about your project</h2>
+      <p id="enquiry-help">Fields marked * are required. Provide at least one way for us to reply.</p>
+      <label>Student name *<input name="name" autoComplete="name" required /></label>
+      <div className="marketing-filter-grid">
+        <label>Email address<input type="email" name="email" autoComplete="email" aria-describedby="enquiry-help" /></label>
+        <label>Phone number<input type="tel" name="phone" autoComplete="tel" aria-describedby="enquiry-help" /></label>
+        <label>College or university<input name="college" autoComplete="organization" /></label>
+        <label>Course<input name="course" /></label>
+        <label>Technology preference *<select name="domain" required defaultValue="">
+          <option value="" disabled>Choose a technology</option>
+          {topics.slice(0, 7).map((topic) => <option key={topic.id}>{topic.short}</option>)}
+          <option>Cyber Security</option><option>Mobile Application</option><option>Cloud Computing</option><option>Undecided or other</option>
+        </select></label>
+        <label>Budget preference *<select name="budget" required>{budgets.map((budget) => <option key={budget}>{budget}</option>)}</select></label>
       </div>
-    </section>
+      <label>Project title or idea<input name="project" defaultValue={project} /></label>
+      <label>Expected timeline<input name="timeline" placeholder="For example, six weeks" /></label>
+      <label>Project requirements *<textarea name="description" rows="5" required placeholder="What would you like to build or demonstrate?" /></label>
+      <p className="text-sm">The details you enter are sent to Shiksha Source with this enquiry. Share requirements and a contact method. Leave out passwords, ID documents and private datasets.</p>
+      <div className="enquiry-feedback"><p role="alert">{submission.phase === "error" && submission.message}</p><p role="status">{submission.phase === "success" && submission.message}</p></div>
+      <button type="submit" className="ui-button disabled:opacity-60" disabled={submitting}>{submitting && <LoaderCircle size={18} aria-hidden="true" className="animate-spin" />}{submitting ? "Sending enquiry…" : "Send project enquiry"}</button>
+    </form>
   );
-};
-
-export default CustomProject;
+}

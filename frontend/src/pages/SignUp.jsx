@@ -65,12 +65,10 @@ export default function SignUp() {
   };
 
   return (
-    <div className="min-h-screen flex bg-slate-50 font-sans selection:bg-blue-100 selection:text-blue-900">
+    <main className="auth-layout min-h-screen flex bg-slate-50 font-sans selection:bg-blue-100 selection:text-blue-900">
       
       {/* LEFT PANEL */}
-      <div className="hidden lg:flex lg:w-[45%] bg-slate-900 items-center justify-center p-16 relative">
-        {/* Subtle grid background */}
-        <div className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none invert" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23000000\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")' }}></div>
+      <div className="auth-aside hidden lg:flex lg:w-[45%] bg-slate-900 items-center justify-center p-16 relative">
 
         <div className="relative z-10 max-w-lg">
           <Link to="/" className="mb-16 inline-block opacity-90 hover:opacity-100 transition-opacity">
@@ -81,12 +79,12 @@ export default function SignUp() {
             />
           </Link>
           
-          <h1 className="text-4xl md:text-5xl font-semibold text-white tracking-tight leading-tight mb-8">
+          <p className="text-4xl md:text-5xl font-semibold text-white tracking-tight leading-tight mb-8">
             Start your journey with Shiksha Source.
-          </h1>
+          </p>
           
-          <p className="text-slate-400 text-lg leading-relaxed mb-12">
-            Join thousands of students who have completed their academic projects with absolute clarity and confidence.
+          <p className="text-slate-300 text-lg leading-relaxed mb-12">
+            Create an account to manage your profile and explore project guidance.
           </p>
           
           <ul className="space-y-4 text-slate-300">
@@ -107,28 +105,28 @@ export default function SignUp() {
       </div>
 
       {/* RIGHT PANEL - FORM */}
-      <div className="w-full lg:w-[55%] flex flex-col items-center justify-center p-6 sm:p-12 relative bg-white border-l border-slate-200 shadow-[-10px_0_30px_rgba(0,0,0,0.02)] overflow-y-auto">
+      <div className="auth-panel w-full lg:w-[55%] flex flex-col items-center justify-center p-5 sm:p-12 relative bg-slate-50 lg:border-l border-slate-200 overflow-y-auto">
         
-        <div className="w-full max-w-[480px] my-auto py-8">
+        <div className="ui-card auth-card w-full max-w-[530px] my-auto">
           
           <div className="mb-8 text-center lg:text-left">
             {/* Mobile logo only */}
             <div className="lg:hidden flex justify-center mb-8">
               <Link to="/">
-                <img src="/Images/dark.png" alt="Logo" className="h-10 w-auto" />
+                <img src="/Images/Header_Logo.png" alt="Shiksha Source home" width="298" height="56" className="w-40 h-auto" />
               </Link>
             </div>
             
-            <h2 className="text-3xl font-semibold text-slate-900 tracking-tight mb-2">
+            <h1 className="text-3xl font-semibold text-slate-900 tracking-tight mb-2">
               Create your account
-            </h2>
+            </h1>
             <p className="text-slate-500 text-lg">
               Get personalized project guidance in minutes.
             </p>
           </div>
 
           {error && (
-            <div className="mb-6 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm flex items-center justify-center">
+            <div role="alert" className="mb-6 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm flex items-center justify-center">
               {error}
             </div>
           )}
@@ -137,105 +135,105 @@ export default function SignUp() {
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1.5">First Name</label>
+                <label htmlFor="signup-firstName" className="block text-sm font-medium text-slate-700 mb-1.5">First Name</label>
                 <div className="relative group">
                   <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
                     <User className="h-5 w-5 text-slate-400 group-focus-within:text-blue-600 transition-colors" />
                   </div>
-                  <input
+                  <input id="signup-firstName" autoComplete="given-name"
                     type="text"
                     name="firstName"
                     value={formData.firstName}
                     onChange={handleChange}
                     placeholder="John"
-                    className="w-full pl-11 pr-4 py-2.5 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-100 focus:border-blue-600 outline-none transition-all text-slate-900 placeholder-slate-400"
+                    className="w-full pl-11 pr-4 py-2.5 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-100 focus:border-blue-600 outline-none transition-colors text-slate-900 placeholder-slate-400"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1.5">Last Name</label>
+                <label htmlFor="signup-lastName" className="block text-sm font-medium text-slate-700 mb-1.5">Last Name</label>
                 <div className="relative group">
                   <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
                     <User className="h-5 w-5 text-slate-400 group-focus-within:text-blue-600 transition-colors" />
                   </div>
-                  <input
+                  <input id="signup-lastName" autoComplete="family-name"
                     type="text"
                     name="lastName"
                     value={formData.lastName}
                     onChange={handleChange}
                     placeholder="Doe"
-                    className="w-full pl-11 pr-4 py-2.5 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-100 focus:border-blue-600 outline-none transition-all text-slate-900 placeholder-slate-400"
+                    className="w-full pl-11 pr-4 py-2.5 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-100 focus:border-blue-600 outline-none transition-colors text-slate-900 placeholder-slate-400"
                   />
                 </div>
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1.5">Email Address</label>
+              <label htmlFor="signup-email" className="block text-sm font-medium text-slate-700 mb-1.5">Email Address</label>
               <div className="relative group">
                 <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
                   <Mail className="h-5 w-5 text-slate-400 group-focus-within:text-blue-600 transition-colors" />
                 </div>
-                <input
+                <input id="signup-email" autoComplete="email"
                   type="email"
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="you@example.com"
-                  className="w-full pl-11 pr-4 py-2.5 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-100 focus:border-blue-600 outline-none transition-all text-slate-900 placeholder-slate-400"
+                  className="w-full pl-11 pr-4 py-2.5 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-100 focus:border-blue-600 outline-none transition-colors text-slate-900 placeholder-slate-400"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1.5">Date of Birth</label>
+                <label htmlFor="signup-dob" className="block text-sm font-medium text-slate-700 mb-1.5">Date of Birth</label>
                 <div className="relative group">
                   <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
                     <Calendar className="h-5 w-5 text-slate-400 group-focus-within:text-blue-600 transition-colors" />
                   </div>
-                  <input
+                  <input id="signup-dob" autoComplete="bday"
                     type="date"
                     name="dob"
                     value={formData.dob}
                     onChange={handleChange}
-                    className="w-full pl-11 pr-4 py-2.5 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-100 focus:border-blue-600 outline-none transition-all text-slate-900 text-sm"
+                    className="w-full pl-11 pr-4 py-2.5 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-100 focus:border-blue-600 outline-none transition-colors text-slate-900 text-sm"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1.5">Mobile Number</label>
+                <label htmlFor="signup-mobile" className="block text-sm font-medium text-slate-700 mb-1.5">Mobile Number</label>
                 <div className="relative group">
                   <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
                     <Phone className="h-5 w-5 text-slate-400 group-focus-within:text-blue-600 transition-colors" />
                   </div>
-                  <input
+                  <input id="signup-mobile" autoComplete="tel"
                     type="tel"
                     name="mobile"
                     value={formData.mobile}
                     onChange={handleChange}
                     placeholder="+91 9876543210"
-                    className="w-full pl-11 pr-4 py-2.5 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-100 focus:border-blue-600 outline-none transition-all text-slate-900 placeholder-slate-400"
+                    className="w-full pl-11 pr-4 py-2.5 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-100 focus:border-blue-600 outline-none transition-colors text-slate-900 placeholder-slate-400"
                   />
                 </div>
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1.5">Password</label>
+              <label htmlFor="signup-password" className="block text-sm font-medium text-slate-700 mb-1.5">Password</label>
               <div className="relative group">
                 <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
                   <Lock className="h-5 w-5 text-slate-400 group-focus-within:text-blue-600 transition-colors" />
                 </div>
-                <input
+                <input id="signup-password" autoComplete="new-password"
                   type="password"
                   name="password"
                   value={formData.password}
                   onChange={handleChange}
                   placeholder="••••••••"
-                  className="w-full pl-11 pr-4 py-2.5 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-100 focus:border-blue-600 outline-none transition-all text-slate-900 placeholder-slate-400"
+                  className="w-full pl-11 pr-4 py-2.5 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-100 focus:border-blue-600 outline-none transition-colors text-slate-900 placeholder-slate-400"
                 />
               </div>
             </div>
@@ -243,7 +241,7 @@ export default function SignUp() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2 bg-slate-900 text-white py-3 rounded-lg font-medium hover:bg-slate-800 transition-all disabled:opacity-70 disabled:cursor-not-allowed mt-4"
+              className="ui-button w-full disabled:opacity-70 disabled:cursor-not-allowed mt-4"
             >
               {loading ? "Creating account..." : "Create Account"}
               {!loading && <ArrowRight size={18} />}
@@ -262,6 +260,6 @@ export default function SignUp() {
           
         </div>
       </div>
-    </div>
+    </main>
   );
 }

@@ -1,0 +1,122 @@
+:root {
+  --motion-press: 110ms;
+  --motion-control: 170ms;
+  --motion-menu: 210ms;
+  --motion-card: 250ms;
+  --motion-dialog: 270ms;
+  --motion-reveal: 480ms;
+  --motion-hero: 650ms;
+  --motion-stagger: 75ms;
+  --motion-standard: cubic-bezier(.4, 0, .2, 1);
+  --motion-enter: cubic-bezier(.22, 1, .36, 1);
+  --motion-exit: cubic-bezier(.4, 0, 1, 1);
+}
+
+.ui-button {
+  transition: background-color var(--motion-control), border-color var(--motion-control), color var(--motion-control), transform var(--motion-press) var(--motion-enter);
+}
+.ui-button:active:not(:disabled, [aria-disabled="true"]) { transform: scale(.985); }
+.ui-button svg, .marketing-text-link svg, .site-nav__parent button svg { transition: transform var(--motion-control) var(--motion-enter); }
+.ui-button:disabled { cursor: not-allowed; }
+.marketing-form :where(input,select,textarea) { transition: border-color var(--motion-control), background-color var(--motion-control); }
+.marketing-form :where(input,select,textarea):focus { border-color: var(--ui-brand); }
+.marketing-form .enquiry-feedback:not(:has(p:not(:empty))) { margin-block-end: -.85rem; }
+.marketing-form :where([role="status"], [role="alert"]):not(:empty) { animation: motion-feedback var(--motion-control) var(--motion-enter) both; }
+@keyframes motion-feedback { from { opacity: .7; transform: translateY(3px); } }
+
+.site-header { transition: background-color var(--motion-control); }
+.site-header::after {
+  content: ""; position: absolute; inset: auto 0 0; height: 1px; pointer-events: none;
+  box-shadow: 0 2px 10px 2px #101b3515; opacity: 0; transition: opacity var(--motion-control);
+}
+.site-header[data-scrolled="true"]::after { opacity: 1; }
+.site-nav__desktop :where(a:not(.ui-button), .site-nav__parent button) { position: relative; }
+.site-nav__desktop :where(a:not(.ui-button), .site-nav__parent button)::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: .13rem; height: 2px;
+  border-radius: 2px; background: var(--ui-brand); transform: scaleX(0); transform-origin: left;
+  transition: transform var(--motion-control) var(--motion-enter);
+}
+.site-nav__desktop :where(a[aria-current="page"]:not(.ui-button), .site-nav__parent button[data-current="true"])::after { transform: scaleX(1); }
+.site-nav__dropdown {
+  transform: translateY(-5px) scale(.985); transform-origin: top left;
+  opacity: 0; display: none;
+  transition: transform var(--motion-menu) var(--motion-enter), opacity var(--motion-control), display var(--motion-menu) allow-discrete;
+}
+.site-nav__dropdown[data-open="true"] { display: block; opacity: 1; transform: none; }
+@starting-style {
+  .site-nav__dropdown[data-open="true"] { opacity: 0; transform: translateY(-5px) scale(.985); }
+}
+.site-nav__toggle-icon { position: relative; width: 21px; height: 20px; }
+.site-nav__toggle-icon span {
+  position: absolute; inset: auto 0; height: 2px; border-radius: 2px; background: currentColor;
+  transition: transform var(--motion-menu) var(--motion-enter), opacity var(--motion-control);
+}
+.site-nav__toggle-icon span:nth-child(1) { top: 3px; }
+.site-nav__toggle-icon span:nth-child(2) { top: 9px; }
+.site-nav__toggle-icon span:nth-child(3) { top: 15px; }
+.site-nav__toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.site-nav__toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.site-nav__toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+.ui-dialog { opacity: 0; transform: translateY(8px) scale(.985); }
+.ui-dialog[open] { opacity: 1; transform: none; animation: none; }
+.site-drawer:not([open]) { transform: translateX(100%); }
+.ui-dialog::backdrop { opacity: 0; }
+.ui-dialog[open]::backdrop { opacity: 1; }
+@supports (transition-behavior: allow-discrete) {
+  .ui-dialog {
+    transition: opacity var(--motion-control) var(--motion-exit), transform var(--motion-dialog) var(--motion-enter), overlay var(--motion-dialog) allow-discrete, display var(--motion-dialog) allow-discrete;
+  }
+  .ui-dialog::backdrop {
+    transition: opacity var(--motion-menu), overlay var(--motion-dialog) allow-discrete, display var(--motion-dialog) allow-discrete;
+  }
+  @starting-style {
+    .ui-dialog[open] { opacity: 0; transform: translateY(8px) scale(.985); }
+    .ui-dialog[open]::backdrop { opacity: 0; }
+    .site-drawer[open] { transform: translateX(100%); }
+  }
+}
+
+.marketing-faq summary svg { transition: rotate var(--motion-menu) var(--motion-enter); }
+@supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+  .marketing-faq details { interpolate-size: allow-keywords; }
+  .marketing-faq details::details-content {
+    block-size: 0; opacity: 0; overflow: clip;
+    transition: block-size var(--motion-dialog) var(--motion-enter), opacity var(--motion-menu), content-visibility var(--motion-dialog) allow-discrete;
+  }
+  .marketing-faq details[open]::details-content { block-size: auto; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .learning-support { animation: learning-support var(--motion-hero) var(--motion-enter) both; animation-delay: var(--learning-delay, 0ms); }
+  @keyframes learning-support { from { opacity: .86; transform: translateY(7px); } }
+  .marketing-result-update { animation: motion-feedback var(--motion-control) var(--motion-enter) both; }
+  .motion-skeleton { animation: motion-skeleton 1.4s ease-in-out 3; }
+  @keyframes motion-skeleton { 50% { opacity: .65; } }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .marketing-topic.ui-card--interactive, .marketing-tile {
+    transition: transform var(--motion-card) var(--motion-enter), border-color var(--motion-card);
+  }
+  .marketing-topic.ui-card--interactive:hover, .marketing-tile:focus-within, .marketing-tile:hover {
+    transform: translateY(-4px); border-color: #8299d7;
+  }
+  .marketing-tile img { transition: transform var(--motion-card) var(--motion-enter); }
+  .marketing-tile:hover img { transform: scale(1.025); }
+  .ui-button:not(:disabled):hover svg, .marketing-text-link:hover svg, .marketing-topic:hover .marketing-text-link svg { transform: translateX(3px); }
+  .marketing-topic:hover .marketing-icon { transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-button:active:not(:disabled), .marketing-topic.ui-card--interactive:hover, .marketing-tile:is(:hover,:focus-within),
+  .marketing-tile:hover img, .ui-button:hover svg, .marketing-text-link:hover svg,
+  .marketing-topic:hover .marketing-text-link svg, .marketing-topic:hover .marketing-icon { transform: none; }
+}
+
+/* The admin quick-search shortcut responds immediately. */
+.ui-dialog.admin-quick-search,
+.ui-dialog.admin-quick-search::backdrop { transition: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .marketing-header .marketing-lead { animation: motion-feedback var(--motion-menu) var(--motion-enter) both; }
+}

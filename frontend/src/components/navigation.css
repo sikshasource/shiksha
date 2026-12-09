@@ -1,0 +1,44 @@
+.site-header { position: fixed; inset: 0 0 auto; z-index: 50; min-height: var(--ui-header); background: var(--ui-surface); border-bottom: 1px solid var(--ui-border); }
+.site-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: var(--ui-header); font-size: var(--ui-small); font-weight: 700; }
+.site-nav img { width: clamp(8rem, 14vw, 10.375rem); height: auto; }
+.site-nav__desktop { display: none; align-items: center; gap: clamp(.625rem, 1vw, 1rem); min-width: 0; }
+.site-nav :where(a, button), .site-drawer :where(a, button) { display: inline-flex; align-items: center; gap: .375rem; min-height: 2.75rem; }
+.site-nav :where(a, button):not(.ui-button):hover, .site-nav [aria-current], .site-nav [aria-expanded="true"], .site-nav [data-current="true"], .site-drawer [aria-current] { color: var(--ui-brand); }
+.site-nav__parent { position: relative; }
+.site-nav__parent button svg { transition: rotate var(--ui-duration); }
+.site-nav__parent button[aria-expanded="true"] svg { rotate: 180deg; }
+.site-nav__dropdown { position: absolute; top: calc(100% + .25rem); left: -.625rem; width: max-content; min-width: 12.5rem; padding: .375rem; border: 1px solid var(--ui-border); border-radius: var(--ui-radius-card); background: var(--ui-surface); box-shadow: var(--ui-shadow); }
+.site-nav__dropdown li > *, .site-drawer__group li > * { display: flex; align-items: center; gap: .75rem; border-radius: var(--ui-radius-control); padding: .625rem .875rem; width: 100%; }
+.site-nav__dropdown li > a:hover, .site-drawer__group li > a:hover { background: var(--ui-background); }
+.site-nav__dropdown svg, .site-drawer__group svg { color: var(--ui-brand); flex: none; }
+.site-nav__dropdown small, .site-drawer__group small { display: block; color: var(--ui-muted); font-size: var(--ui-label); font-weight: 500; }
+.site-nav__dropdown li > span, .site-drawer__group li > span { color: var(--ui-muted); }
+.site-nav__account { display: flex; align-items: center; gap: .875rem; min-width: 0; }
+.site-nav__account .ui-button, .site-drawer .ui-button { color: white; }
+.site-nav__profile { min-width: 0; }
+.site-nav__profile span { display: grid; place-items: center; width: 2rem; height: 2rem; flex: none; border-radius: 50%; background: var(--ui-accent); color: var(--ui-brand); }
+.site-nav__profile strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 8rem; }
+.site-nav__toggle, .site-drawer__header button { justify-content: center; width: 2.75rem; border: 1px solid var(--ui-border); border-radius: var(--ui-radius-control); }
+.site-drawer { margin: 0 0 0 auto; width: min(100%, 25rem); height: 100dvh; max-height: none; max-width: none; border: 0; border-radius: 0; overscroll-behavior: contain; padding: max(1rem, env(safe-area-inset-top)) 1.25rem max(1rem, env(safe-area-inset-bottom)); }
+.site-drawer__header, .site-drawer__group { padding-bottom: .5rem; border-bottom: 1px solid var(--ui-border); }
+.site-drawer__header { display: flex; align-items: center; justify-content: space-between; }
+.site-drawer nav { padding-top: .5rem; }
+.site-drawer nav > a { display: flex; font-weight: 700; }
+.site-drawer__group { margin-block: .5rem; }
+.site-drawer__group p { font-size: var(--ui-label); color: var(--ui-muted); font-weight: 700; margin-block: .625rem .25rem; }
+.site-drawer__group ul { font-size: var(--ui-small); font-weight: 650; }
+.site-drawer .site-nav__account { margin-top: .75rem; flex-wrap: wrap; }
+.site-skip { position: fixed; left: 1rem; top: 1rem; z-index: 60; background: var(--ui-navy); color: white; padding: .625rem 1rem; border-radius: var(--ui-radius-control); translate: 0 -200%; }
+.site-skip:focus { translate: 0; }
+body:has(dialog[open]) { overflow: hidden; }
+@media (min-width: 82rem) {
+  .site-nav.ui-container { width: calc(100% - 3rem); max-width: 86rem; font-size: .84rem; gap: 1rem; }
+  .site-nav__desktop { display: flex; gap: clamp(.55rem, .85vw, .9rem); }
+  .site-nav__desktop :where(a, button) { white-space: nowrap; }
+  .site-nav__account { gap: .6rem; }
+  .site-nav__profile strong { max-width: 5rem; }
+  .site-nav .site-nav__toggle { display: none; }
+}
+
+.site-drawer nav > .ui-button { width: fit-content; padding-inline: 1rem; }
+.site-nav__desktop > .ui-button { color: white; white-space: nowrap; }

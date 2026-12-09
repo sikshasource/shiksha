@@ -161,10 +161,20 @@ const CheatSheet = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [copiedCode, setCopiedCode] = useState(null);
 
-  const handleCopy = (code) => {
-    navigator.clipboard.writeText(code);
-    setCopiedCode(code);
-    setTimeout(() => setCopiedCode(null), 2000);
+  const [copyMessage, setCopyMessage] = useState("");
+
+  const handleCopy = async (code) => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopiedCode(code);
+      setCopyMessage("Snippet copied.");
+      setTimeout(() => {
+        setCopiedCode((current) => current === code ? null : current);
+        setCopyMessage("");
+      }, 2000);
+    } catch {
+      setCopyMessage("Could not copy the snippet. You can select and copy the code manually.");
+    }
   };
 
   const isSearching = searchQuery.trim().length > 0;
@@ -186,51 +196,48 @@ const CheatSheet = () => {
     <section className="min-h-screen bg-slate-50 flex flex-col font-sans selection:bg-blue-200 selection:text-blue-900">
       <NavBar />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 flex-grow w-full">
+      <main id="main-content" tabIndex={-1} className="ui-container interior-hero interior-hero--resource flex-grow">
         
         {/* HERO SECTION */}
-        <div className="text-center mb-16 animate-fadeUp">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-100 text-blue-700 font-semibold text-sm mb-6 border border-blue-200 shadow-sm">
-            <Terminal className="w-4 h-4" />
-            <span>Interactive Revision Tool</span>
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
+        <div className="mb-8">
+          <h1 className="interior-title">
             Developer <span className="text-blue-600">Cheat Sheet</span>
           </h1>
 
-          <p className="text-slate-600 mt-4 max-w-2xl mx-auto text-lg">
+          <p className="interior-lead">
             Find and copy code snippets instantly. The smartest way to revise core concepts before coding, projects, or interviews.
           </p>
 
           {/* Search Bar */}
-          <div className="mt-10 max-w-xl mx-auto relative group">
+          <div className="mt-6 max-w-xl relative group">
             <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
               <Search className="h-5 w-5 text-gray-400 group-focus-within:text-blue-500 transition-colors" />
             </div>
             <input
-              type="text"
+              type="search"
+              aria-label="Search code snippets"
               placeholder="Search for commands, hooks, methods..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="block w-full pl-12 pr-4 py-4 bg-white border border-gray-200 rounded-2xl leading-5 text-slate-900 placeholder-gray-400 focus:outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-500 transition-all shadow-sm text-lg"
+              className="block w-full pl-12 pr-4 py-4 bg-white border border-gray-200 rounded-2xl leading-5 text-slate-900 placeholder-gray-400 focus:outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-500 transition-colors shadow-sm text-lg"
             />
           </div>
         </div>
 
         {/* TABS NAVIGATION */}
         {!isSearching && (
-          <div className="flex flex-wrap justify-center gap-3 mb-12 animate-fadeIn delay-100">
+          <div className="flex flex-wrap gap-2 mb-8">
             {cheatData.map((section) => {
               const Icon = section.icon;
               const isActive = activeTab === section.category;
               return (
                 <button
                   key={section.category}
+                  aria-pressed={isActive}
                   onClick={() => setActiveTab(section.category)}
-                  className={`flex items-center gap-2 px-6 py-3 rounded-xl font-medium transition-all duration-300 ${
+                  className={`flex items-center gap-2 min-h-11 px-4 py-2 rounded-lg font-medium transition-colors ${
                     isActive
-                      ? "bg-blue-600 text-white shadow-md transform scale-105"
+                      ? "bg-blue-600 text-white"
                       : "bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200"
                   }`}
                 >
@@ -242,11 +249,13 @@ const CheatSheet = () => {
           </div>
         )}
 
+        <p role="status" className={copyMessage && !copiedCode ? "mb-4 text-sm text-red-700" : "sr-only"}>{copyMessage}</p>
+
         {/* CONTENT AREA */}
         <div className="space-y-16">
           {displayData.length > 0 ? (
             displayData.map((section, idx) => (
-              <div key={idx} className="animate-slideUp" style={{ animationDelay: `${idx * 0.1}s` }}>
+              <div key={idx} className="min-w-0">
                 
                 {isSearching && (
                   <div className="flex items-center gap-3 mb-8">
@@ -261,7 +270,7 @@ const CheatSheet = () => {
                   {section.items.map((item, index) => (
                     <div
                       key={index}
-                      className="group flex flex-col bg-white rounded-2xl border border-slate-200 overflow-hidden transition-all duration-300 hover:shadow-xl hover:border-blue-300 hover:-translate-y-1"
+                      className="ui-card snippet-card min-w-0 flex flex-col overflow-hidden"
                     >
                       {/* Card Header */}
                       <div className={`px-5 py-4 border-b bg-slate-50 ${item.color.split(' ')[0]} bg-opacity-20`}>
@@ -275,29 +284,21 @@ const CheatSheet = () => {
                         {item.points.map((point, i) => {
                           const isCopied = copiedCode === point.code;
                           return (
-                            <li
-                              key={i}
-                              onClick={() => handleCopy(point.code)}
-                              className="relative p-3 rounded-xl border border-transparent hover:border-slate-200 hover:bg-slate-50 cursor-pointer transition group/point"
-                            >
-                              <div className="flex justify-between items-start gap-2">
-                                <code className="font-mono text-sm text-slate-800 font-semibold bg-slate-100 px-2 py-0.5 rounded break-all">
-                                  {point.code}
-                                </code>
-                                <button
-                                  className={`flex-shrink-0 w-7 h-7 flex items-center justify-center rounded-lg transition-all ${
-                                    isCopied
-                                      ? "bg-green-100 text-green-600"
-                                      : "bg-white text-slate-400 border border-slate-200 opacity-0 group-hover/point:opacity-100 hover:bg-blue-50 hover:text-blue-600 hover:border-blue-200"
-                                  }`}
-                                  title="Copy snippet"
-                                >
-                                  {isCopied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                                </button>
-                              </div>
-                              <p className="text-sm text-slate-500 mt-2">
-                                {point.desc}
-                              </p>
+                            <li key={i}>
+                              <button
+                                type="button"
+                                onClick={() => handleCopy(point.code)}
+                                className="w-full rounded-lg border border-transparent p-3 text-left transition-colors hover:border-slate-200 hover:bg-slate-50"
+                              >
+                                <span className="sr-only">{isCopied ? "Snippet copied" : "Copy snippet"}</span>
+                                <span className="flex items-start justify-between gap-2">
+                                  <code className="min-w-0 select-text break-all rounded bg-slate-100 px-2 py-0.5 font-mono text-sm font-semibold text-slate-800">{point.code}</code>
+                                  <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-slate-200 ${isCopied ? "bg-green-100 text-green-700" : "bg-white text-slate-500"}`}>
+                                    {isCopied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
+                                  </span>
+                                </span>
+                                <span className="mt-2 block text-sm text-slate-500">{point.desc}</span>
+                              </button>
                             </li>
                           );
                         })}
@@ -319,12 +320,10 @@ const CheatSheet = () => {
         </div>
 
         {/* CTA SECTION */}
-        <div className="relative mt-32 bg-blue-600 rounded-3xl p-8 sm:p-12 overflow-hidden text-center shadow-2xl animate-fadeUp delay-300">
-          <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-blue-500 rounded-full blur-3xl opacity-50"></div>
-          <div className="absolute bottom-0 left-0 -ml-16 -mb-16 w-48 h-48 bg-blue-700 rounded-full blur-3xl opacity-50"></div>
+        <div className="relative mt-32 bg-blue-600 rounded-3xl p-8 sm:p-12 overflow-hidden text-center shadow-2xl ">
           
           <div className="relative z-10">
-            <h3 className="text-3xl font-bold text-white mb-4">
+            <h3 className="text-2xl sm:text-3xl font-bold text-white mb-4">
               Stop Memorizing. Start Building.
             </h3>
             <p className="text-blue-100 text-lg max-w-2xl mx-auto mb-8">
@@ -341,7 +340,7 @@ const CheatSheet = () => {
           </div>
         </div>
 
-      </div>
+      </main>
 
       <Footer />
     </section>

@@ -80,12 +80,10 @@ export default function LogIn() {
   };
 
   return (
-    <div className="min-h-screen flex bg-slate-50 font-sans selection:bg-blue-100 selection:text-blue-900">
+    <main className="auth-layout min-h-screen flex bg-slate-50 font-sans selection:bg-blue-100 selection:text-blue-900">
       
       {/* LEFT PANEL */}
-      <div className="hidden lg:flex lg:w-[45%] bg-slate-900 items-center justify-center p-16 relative">
-        {/* Subtle grid background */}
-        <div className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none invert" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23000000\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")' }}></div>
+      <div className="auth-aside hidden lg:flex lg:w-[45%] bg-slate-900 items-center justify-center p-16 relative">
 
         <div className="relative z-10 max-w-lg">
           <Link to="/" className="mb-16 inline-block opacity-90 hover:opacity-100 transition-opacity">
@@ -96,11 +94,11 @@ export default function LogIn() {
             />
           </Link>
           
-          <h1 className="text-4xl md:text-5xl font-semibold text-white tracking-tight leading-tight mb-8">
+          <p className="text-4xl md:text-5xl font-semibold text-white tracking-tight leading-tight mb-8">
             Access your academic workspace.
-          </h1>
+          </p>
           
-          <p className="text-slate-400 text-lg leading-relaxed mb-12">
+          <p className="text-slate-300 text-lg leading-relaxed mb-12">
             Log in to manage your project codebase, read documentation, and get continuous mentorship throughout your final year.
           </p>
           
@@ -122,55 +120,55 @@ export default function LogIn() {
       </div>
 
       {/* RIGHT PANEL - FORM */}
-      <div className="w-full lg:w-[55%] flex flex-col items-center justify-center p-6 sm:p-12 relative bg-white border-l border-slate-200 shadow-[-10px_0_30px_rgba(0,0,0,0.02)]">
+      <div className="auth-panel w-full lg:w-[55%] flex flex-col items-center justify-center p-5 sm:p-12 relative bg-slate-50 lg:border-l border-slate-200">
         
-        <div className="w-full max-w-[420px]">
+        <div className="ui-card auth-card w-full max-w-[460px]">
           
           <div className="mb-10 text-center lg:text-left">
             {/* Mobile logo only */}
             <div className="lg:hidden flex justify-center mb-8">
               <Link to="/">
-                <img src="/Images/dark.png" alt="Logo" className="h-10 w-auto" />
+                <img src="/Images/Header_Logo.png" alt="Shiksha Source home" width="298" height="56" className="w-40 h-auto" />
               </Link>
             </div>
             
-            <h2 className="text-3xl font-semibold text-slate-900 tracking-tight mb-2">
+            <h1 className="text-3xl font-semibold text-slate-900 tracking-tight mb-2">
               Log in to your account
-            </h2>
+            </h1>
             <p className="text-slate-500 text-lg">
               Welcome back to Shiksha Source.
             </p>
           </div>
 
           {error && (
-            <div className="mb-6 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm flex items-center justify-center">
+            <div role="alert" className="mb-6 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm flex items-center justify-center">
               {error}
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">
+              <label htmlFor="login-email" className="block text-sm font-medium text-slate-700 mb-2">
                 Email Address
               </label>
               <div className="relative group">
                 <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
                   <Mail className="h-5 w-5 text-slate-400 group-focus-within:text-blue-600 transition-colors" />
                 </div>
-                <input
+                <input id="login-email" autoComplete="email"
                   type="email"
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="you@example.com"
-                  className="w-full pl-11 pr-4 py-3 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-100 focus:border-blue-600 outline-none transition-all text-slate-900 placeholder-slate-400"
+                  className="w-full pl-11 pr-4 py-3 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-100 focus:border-blue-600 outline-none transition-colors text-slate-900 placeholder-slate-400"
                 />
               </div>
             </div>
 
             <div>
               <div className="flex justify-between items-center mb-2">
-                <label className="block text-sm font-medium text-slate-700">
+                <label htmlFor="login-password" className="block text-sm font-medium text-slate-700">
                   Password
                 </label>
                 <a href="#" className="text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline transition">
@@ -181,13 +179,13 @@ export default function LogIn() {
                 <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
                   <Lock className="h-5 w-5 text-slate-400 group-focus-within:text-blue-600 transition-colors" />
                 </div>
-                <input
+                <input id="login-password" autoComplete="current-password"
                   type="password"
                   name="password"
                   value={formData.password}
                   onChange={handleChange}
                   placeholder="••••••••"
-                  className="w-full pl-11 pr-4 py-3 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-100 focus:border-blue-600 outline-none transition-all text-slate-900 placeholder-slate-400"
+                  className="w-full pl-11 pr-4 py-3 bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-100 focus:border-blue-600 outline-none transition-colors text-slate-900 placeholder-slate-400"
                 />
               </div>
             </div>
@@ -195,7 +193,7 @@ export default function LogIn() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full flex items-center justify-center gap-2 bg-slate-900 text-white py-3 rounded-lg font-medium hover:bg-slate-800 transition-all disabled:opacity-70 disabled:cursor-not-allowed mt-2"
+              className="ui-button w-full disabled:opacity-70 disabled:cursor-not-allowed mt-2"
             >
               {loading ? "Signing in..." : "Sign In"}
               {!loading && <ArrowRight size={18} />}
@@ -205,7 +203,7 @@ export default function LogIn() {
           {/* Divider */}
           <div className="flex items-center my-8">
             <div className="flex-grow border-t border-slate-200"></div>
-            <span className="mx-4 text-slate-400 text-xs font-medium uppercase tracking-wider">Or continue with</span>
+            <span className="mx-4 text-slate-500 text-xs font-medium uppercase tracking-wider">Or continue with</span>
             <div className="flex-grow border-t border-slate-200"></div>
           </div>
 
@@ -234,6 +232,6 @@ export default function LogIn() {
 
         </div>
       </div>
-    </div>
+    </main>
   );
 }
